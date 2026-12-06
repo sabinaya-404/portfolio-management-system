@@ -135,25 +135,35 @@ require_once "includes/header.php";
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     var searchInput = document.getElementById("dematSearchInput");
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".demat-search-item"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".demat-search-item")).map(function (card) {
+        return { element: card, searchData: (card.getAttribute("data-search") || "").toLowerCase() };
+    });
     var noResults = document.getElementById("noSearchResults");
+    var filterFrame = null;
 
     if (!searchInput) return;
 
     searchInput.addEventListener("input", function () {
         var query = this.value.toLowerCase().trim();
-        var visibleCount = 0;
 
-        cards.forEach(function (card) {
-            var haystack = (card.getAttribute("data-search") || "").toLowerCase();
-            var isVisible = query === "" || haystack.indexOf(query) !== -1;
-            card.hidden = !isVisible;
-            if (isVisible) visibleCount++;
-        });
-
-        if (noResults) {
-            noResults.hidden = !(cards.length > 0 && visibleCount === 0);
+        if (filterFrame !== null) {
+            cancelAnimationFrame(filterFrame);
         }
+
+        filterFrame = requestAnimationFrame(function () {
+            var visibleCount = 0;
+
+            cards.forEach(function (card) {
+                var isVisible = query === "" || card.searchData.indexOf(query) !== -1;
+                card.element.hidden = !isVisible;
+                if (isVisible) visibleCount++;
+            });
+
+            if (noResults) {
+                noResults.hidden = !(cards.length > 0 && visibleCount === 0);
+            }
+            filterFrame = null;
+        });
     });
 });
 </script>

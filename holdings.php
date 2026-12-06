@@ -352,7 +352,7 @@ require_once "includes/header.php";
         <input type="hidden" name="action" value="add">
         <div class="form-field form-field-wide">
             <label for="company_id">Company</label>
-            <select id="company_id" name="company_id" required>
+            <select id="company_id" name="company_id" data-searchable required>
                 <option value="" data-price="0">Select a company</option>
                 <?php foreach ($companies as $company): ?>
                     <option value="<?= (int) $company["id"] ?>" data-price="<?= htmlspecialchars((string) $company["current_price"], ENT_QUOTES, "UTF-8") ?>">

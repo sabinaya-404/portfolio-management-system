@@ -119,8 +119,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function enabledItems() {
       return items.filter(function (item) {
-        return !item.opt.disabled;
+        return !item.opt.disabled && item.li.style.display !== "none";
       });
+    }
+
+    var searchInput = null;
+    var noResultsItem = null;
+
+    function filterItems() {
+      if (!searchInput) return;
+      var query = searchInput.value.trim().toLowerCase();
+      var visible = 0;
+      items.forEach(function (item) {
+        var match = query === "" || item.opt.textContent.toLowerCase().indexOf(query) !== -1;
+        item.li.style.display = match ? "" : "none";
+        if (match && !item.opt.disabled) visible++;
+      });
+      if (noResultsItem) noResultsItem.hidden = visible > 0;
     }
 
     function markSelected() {
@@ -137,6 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
       button.setAttribute("aria-expanded", String(open));
       if (open) {
         markSelected();
+      } else if (searchInput) {
+        searchInput.value = "";
+        filterItems();
       }
     }
 
@@ -150,6 +168,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function openList(focusSelected) {
       setOpen(true);
+      if (searchInput) {
+        searchInput.focus();
+        return;
+      }
       var enabled = enabledItems();
       if (focusSelected && enabled.length) {
         var current = items.filter(function (item) {
@@ -230,6 +252,46 @@ document.addEventListener("DOMContentLoaded", function () {
         if (next) focusItem(next);
       }
     });
+
+    // Optional type-to-filter search (opts in via data-searchable, e.g. company picker)
+    if (sel.hasAttribute("data-searchable")) {
+      var searchRow = document.createElement("li");
+      searchRow.className = "select-search-row";
+      searchInput = document.createElement("input");
+      searchInput.type = "text";
+      searchInput.className = "select-search";
+      searchInput.placeholder = "Search\u2026";
+      searchInput.setAttribute("aria-label", "Search options");
+      searchInput.setAttribute("autocomplete", "off");
+      searchRow.appendChild(searchInput);
+      listbox.insertBefore(searchRow, listbox.firstChild);
+
+      noResultsItem = document.createElement("li");
+      noResultsItem.className = "select-no-results";
+      noResultsItem.textContent = "No matching options";
+      noResultsItem.hidden = true;
+      listbox.appendChild(noResultsItem);
+
+      searchInput.addEventListener("input", filterItems);
+      searchInput.addEventListener("keydown", function (event) {
+        event.stopPropagation();
+        var enabled = enabledItems();
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          if (enabled.length) focusItem(enabled[0]);
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          var current = items.filter(function (item) {
+            return item.li.classList.contains("is-active") && item.li.style.display !== "none";
+          })[0];
+          if (current) choose(current);
+          else if (enabled.length) choose(enabled[0]);
+        } else if (event.key === "Escape") {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    }
 
     document.addEventListener("mousedown", function (event) {
       if (!listbox.hidden && !wrap.contains(event.target)) {

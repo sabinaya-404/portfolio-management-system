@@ -1245,6 +1245,33 @@ select {
   cursor: default;
 }
 
+.select-search-row {
+  background: var(--surface);
+  padding: 2px 2px 8px;
+  position: sticky;
+  top: 0;
+  width: 264px;
+  max-width: 100%;
+  z-index: 2;
+}
+
+.select-search {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.select-no-results {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
