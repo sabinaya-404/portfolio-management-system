@@ -1,0 +1,27 @@
+<?php
+require_once "includes/auth.php";
+require_once "config/database.php";
+require_once "includes/logger.php";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $demat_id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+
+    if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
+        $_SESSION["flash_error"] = "Your session expired. Refresh the page and try again.";
+    } elseif ($demat_id !== false && $demat_id !== null) {
+        $stmt = $conn->prepare("DELETE FROM demat_accounts WHERE id = ? AND user_id = ?");
+        $stmt->bind_param("ii", $demat_id, $current_user_id);
+
+        if ($stmt->execute() && $stmt->affected_rows > 0) {
+            $_SESSION["flash_success"] = "Demat account deleted.";
+        } else {
+            $_SESSION["flash_error"] = "The demat account could not be deleted.";
+        }
+        $stmt->close();
+    } else {
+        $_SESSION["flash_error"] = "A valid demat account is required.";
+    }
+}
+
+header("Location: my_demat.php");
+exit;

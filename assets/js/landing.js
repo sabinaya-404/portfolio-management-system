@@ -1,0 +1,135 @@
+(() => {
+  "use strict";
+
+  const menuButton = document.querySelector("#menuBtn");
+  const navigation = document.querySelector(".nav");
+
+  if (menuButton && navigation) {
+    const navLinks = navigation.querySelectorAll(
+      ".nav-links a, .nav-actions .btn",
+    );
+    let lastFocusedElement = null;
+
+    function openMenu() {
+      lastFocusedElement = document.activeElement;
+      navigation.classList.add("is-open");
+      menuButton.setAttribute("aria-expanded", "true");
+      document.body.classList.add("nav-open");
+
+      const firstLink = navigation.querySelector(
+        ".nav-links a, .nav-actions .btn",
+      );
+      if (firstLink) firstLink.focus();
+    }
+
+    function closeMenu() {
+      navigation.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("nav-open");
+
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      document.body.classList.toggle("nav-open", isOpen);
+
+      if (isOpen) {
+        lastFocusedElement = document.activeElement;
+        const firstLink = navigation.querySelector(
+          ".nav-links a, .nav-actions .btn",
+        );
+        if (firstLink) firstLink.focus();
+      } else if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (navigation.classList.contains("is-open")) {
+          closeMenu();
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navigation.classList.contains("is-open")) {
+        closeMenu();
+      }
+    });
+
+    navigation.addEventListener("keydown", (e) => {
+      if (!navigation.classList.contains("is-open")) return;
+      if (e.key !== "Tab") return;
+
+      const focusableElements = navigation.querySelectorAll(
+        ".nav-links a, .nav-actions .btn",
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement.focus();
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+    });
+  }
+
+  const sections = [...document.querySelectorAll("section[id]")];
+  const navLinks = [...document.querySelectorAll(".nav-links a")];
+
+  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === `#${entry.target.id}`,
+            );
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  const revealElements = [...document.querySelectorAll(".reveal")];
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" },
+    );
+    revealElements.forEach((element) => revealObserver.observe(element));
+  }
+
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+})();
