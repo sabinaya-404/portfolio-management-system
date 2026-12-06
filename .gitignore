@@ -14,6 +14,8 @@ Thumbs.db
 *.tmp
 *.zip
 /portfolio_management.sql
+config/database.php
+database/
 assets/uploads/avatars/*
 !assets/uploads/avatars/.htaccess
 !assets/uploads/avatars/index.html
