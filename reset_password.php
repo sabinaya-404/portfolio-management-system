@@ -33,11 +33,23 @@ if (empty($token)) {
             $password         = $_POST["password"] ?? "";
             $confirm_password = $_POST["confirm_password"] ?? "";
 
-            if (strlen($password) < 6) {
-                $message = "Password must be at least 6 characters long.";
+            if (strlen($password) < 8) {
+                $message = "Password must be at least 8 characters long.";
                 $message_type = "error";
             } elseif (strlen($password) > 72) {
                 $message = "Password cannot exceed 72 characters.";
+                $message_type = "error";
+            } elseif (!preg_match('/[A-Z]/', $password)) {
+                $message = "Password must contain at least one uppercase letter.";
+                $message_type = "error";
+            } elseif (!preg_match('/[a-z]/', $password)) {
+                $message = "Password must contain at least one lowercase letter.";
+                $message_type = "error";
+            } elseif (!preg_match('/\d/', $password)) {
+                $message = "Password must contain at least one digit.";
+                $message_type = "error";
+            } elseif (!preg_match('/[^A-Za-z0-9]/', $password)) {
+                $message = "Password must contain at least one special character.";
                 $message_type = "error";
             } elseif ($password !== $confirm_password) {
                 $message = "Passwords do not match.";
@@ -46,15 +58,18 @@ if (empty($token)) {
                 $password_hash = password_hash($password, PASSWORD_DEFAULT);
                 $user_id = (int)$reset["user_id"];
 
+                $conn->begin_transaction();
+
                                 $stmt = $conn->prepare("UPDATE users SET password = ? WHERE id = ?");
                 $stmt->bind_param("si", $password_hash, $user_id);
                 $stmt->execute();
                 $stmt->close();
 
-                                $stmt = $conn->prepare("DELETE FROM password_resets WHERE id = ?");
-                $stmt->bind_param("i", $reset["id"]);
+                $stmt = $conn->prepare("DELETE FROM password_resets WHERE user_id = ?");
+                $stmt->bind_param("i", $user_id);
                 $stmt->execute();
                 $stmt->close();
+                $conn->commit();
 
                                 $_SESSION = [];
                 session_regenerate_id(true);
@@ -100,7 +115,7 @@ if (empty($token)) {
 
                 <div class="form-group">
                     <label for="password">New Password</label>
-                    <input type="password" id="password" name="password" maxlength="72" placeholder="At least 6 characters" required autocomplete="new-password">
+                    <input type="password" id="password" name="password" maxlength="72" placeholder="8-72 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password">
                 </div>
 
                 <div class="form-group">
