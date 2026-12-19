@@ -15,6 +15,8 @@ Prices are company-level: each company has one `current_price` maintained by an 
 - Portfolio totals and profit/loss based on company prices
 - Company directory with search and status filtering
 - Published IPO and financial news
+- Profile page: change display name, change password, and upload or remove a profile photo
+- CSV export of your holdings (all accounts, or one Demat account)
 - Light and dark theme toggle
 
 ### Admin features
@@ -26,7 +28,7 @@ Administrators can:
 - Add, edit, publish, unpublish, and delete IPO/news entries
 - Import news from an RSS feed
 - Enable or disable user accounts and change user roles (an admin cannot disable or demote their own account, or remove the last active admin)
-- View portfolio and system reports
+- View portfolio and system reports, with CSV export of the company summary
 
 ## Technology stack
 
@@ -72,7 +74,15 @@ This is a college project for local development and demonstration. It is not pro
 ├── login.php               Login page
 ├── register.php            Registration page
 ├── forgot_password.php     Password reset request
+├── profile.php             Profile, password change, and avatar upload
+├── export_holdings.php     CSV export of holdings
 └── reset_password.php      Set a new password from a reset link
+```
+
+Profile photos are stored in `assets/uploads/avatars/` (uploaded files are ignored by git). The schema includes a nullable `users.avatar` column; for a database created before this column existed, add it with:
+
+```text
+ALTER TABLE users ADD COLUMN avatar VARCHAR(255) NULL AFTER last_login_at;
 ```
 
 ## Database

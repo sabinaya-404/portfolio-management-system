@@ -21,3 +21,8 @@ logs/
 # Local database dumps, except the tracked schema and demo seed
 *.sql
 !database/portfolio_management.sql
+
+# Uploaded avatars (local files only)
+assets/uploads/avatars/*
+!assets/uploads/avatars/.htaccess
+!assets/uploads/avatars/index.html

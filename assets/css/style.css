@@ -3014,3 +3014,264 @@ body {
     font-size: 28px;
   }
 }
+
+/* Profile and security page (ported from the backup branch, adapted to main tokens) */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 42px;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+  display: none;
+}
+
+.form-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.form-sheet-header {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+}
+
+.profile-forms-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-forms-stack .form-sheet {
+  scroll-margin-top: 20px;
+}
+
+.pfl {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+.pfl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pfl-header {
+  padding: 28px 24px 20px;
+  text-align: center;
+}
+
+.pfl-avatar-wrap {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pfl-avatar {
+  background: var(--primary-soft);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: block;
+  height: 88px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.15s ease;
+  width: 88px;
+}
+
+.pfl-avatar:hover {
+  border-color: var(--primary);
+}
+
+.pfl-avatar img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.pfl-avatar-letter {
+  align-items: center;
+  color: var(--primary);
+  display: flex;
+  font-size: 32px;
+  font-weight: 700;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.pfl-avatar-edit {
+  align-items: center;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  bottom: 2px;
+  color: #ffffff;
+  display: flex;
+  height: 26px;
+  justify-content: center;
+  position: absolute;
+  right: 2px;
+  width: 26px;
+}
+
+.pfl-avatar-remove {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--danger);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 8px;
+}
+
+.pfl-avatar-remove:hover {
+  background: var(--danger-bg);
+}
+
+.pfl-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 4px;
+}
+
+.pfl-meta {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.pfl-role-badge {
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border-radius: 6px;
+  color: var(--primary);
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding: 3px 9px;
+}
+
+.pfl-stats {
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding-top: 16px;
+}
+
+.pfl-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.pfl-stat-num {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.pfl-stat-label {
+  color: var(--text-muted);
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.pfl-stat-divider {
+  background: var(--border);
+  flex-shrink: 0;
+  height: 28px;
+  width: 1px;
+}
+
+.pfl-links {
+  padding: 6px 0;
+}
+
+.pfl-link {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 12px;
+  padding: 13px 18px;
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.pfl-link:hover {
+  background: var(--surface-muted);
+  text-decoration: none;
+}
+
+.pfl-link + .pfl-link {
+  border-top: 1px solid var(--border);
+}
+
+.pfl-link-icon {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 20px;
+}
+
+.pfl-link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pfl-link-chevr {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+.pfl-footnote {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  margin: 0;
+  text-align: center;
+}
+
+.user-profile .user-avatar {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.user-profile .user-avatar img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .pfl-avatar {
+    height: 72px;
+    width: 72px;
+  }
+}

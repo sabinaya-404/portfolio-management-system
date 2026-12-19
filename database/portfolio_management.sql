@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `role` enum('user','admin') NOT NULL DEFAULT 'user',
   `account_status` enum('active','disabled') NOT NULL DEFAULT 'active',
   `last_login_at` timestamp NULL DEFAULT NULL,
+  `avatar` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)

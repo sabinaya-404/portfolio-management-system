@@ -38,7 +38,7 @@ $user_stmt = null;
 
 try {
     $user_stmt = $conn->prepare(
-        "SELECT id, name, role, account_status FROM users WHERE id = ? LIMIT 1"
+        "SELECT id, name, role, account_status, avatar FROM users WHERE id = ? LIMIT 1"
     );
 
     if (!$user_stmt) {
