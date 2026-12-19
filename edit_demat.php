@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $update->bind_param("ssssii", $account_name, $account_holder, $broker_name, $boid, $demat_id, $current_user_id);
             
             if ($update->execute()) {
-                $_SESSION['flash_success'] = "Demat account '{$account_name}' updated successfully!";
+                $_SESSION['flash_success'] = "Demat account '{$account_name}' updated successfully.";
                 header("Location: my_demat.php");
                 exit;
             } else {

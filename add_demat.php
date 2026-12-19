@@ -64,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     if ($stmt->execute()) {
                         $stmt->close();
                         $conn->commit();
-                        $_SESSION['flash_success'] = "Demat account '{$account_name}' linked successfully!";
+                        $_SESSION['flash_success'] = "Demat account '{$account_name}' linked successfully.";
                         header("Location: my_demat.php");
                         exit;
                     }

@@ -75,7 +75,7 @@ if (empty($token)) {
                 session_regenerate_id(true);
                 $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 
-                $message = "Your password has been reset successfully! You can now log in.";
+                $message = "Your password has been reset successfully. You can now log in.";
                 $message_type = "success";
                 $reset = null;
             }

@@ -72,7 +72,7 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
                     $stmt->bind_param("sss", $name, $email, $hashedPassword);
 
                     if ($stmt->execute()) {
-                        $message = "Registration successful! You can now log in.";
+                        $message = "Registration successful. You can now log in.";
                         $message_type = "success";
                         clear_rate_limit($ip_address, $endpoint);
                     } else {
