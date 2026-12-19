@@ -722,3 +722,87 @@ button:focus-visible {
     text-align: left;
   }
 }
+
+/* ---------- SaaS redesign v2: grid hero, pill actions, dark CTA ---------- */
+
+.hero {
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  background-image:
+    linear-gradient(rgba(219, 229, 243, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(219, 229, 243, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: "";
+  inset: 0;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 25%, transparent 78%);
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero::after {
+  background: radial-gradient(560px 300px at 82% 8%, rgba(91, 143, 214, 0.32), transparent 65%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-preview {
+  border-radius: 16px;
+  box-shadow: 0 32px 64px rgba(2, 6, 23, 0.45);
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 11px 22px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.feature-item {
+  border-radius: 14px;
+}
+
+.feature-item:hover {
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  transform: translateY(-3px);
+}
+
+.cta-card {
+  background: linear-gradient(120deg, #0d1a30 0%, #152641 58%, #1e3357 100%);
+  border: 1px solid #243a5e;
+  color: #e8eef7;
+}
+
+.cta-card h2 {
+  color: #ffffff;
+}
+
+.cta-card p {
+  color: #a9bcd8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-item:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
