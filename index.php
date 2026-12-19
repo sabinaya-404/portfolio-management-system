@@ -187,6 +187,6 @@ if (isset($_SESSION["user_id"])) {
     </div>
 </footer>
 
-<script src="assets/js/landing.js" defer></script>
+<script src="assets/js/landing.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/landing.js') ?>" defer></script>
 </body>
 </html>
