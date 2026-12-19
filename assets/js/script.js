@@ -10,9 +10,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (themeColorMeta) {
       themeColorMeta.setAttribute(
         "content",
-        theme === "dark" ? "#11161b" : "#f4f6f7",
+        theme === "dark" ? "#0d1522" : "#f3f5f8",
       );
     }
+    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     if (theme === "dark") {
       sunIcon.style.display = "inline-block";
       moonIcon.style.display = "none";
