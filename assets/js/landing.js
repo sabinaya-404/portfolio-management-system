@@ -102,45 +102,34 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  if ("IntersectionObserver" in window) {
+  const revealElements = [...document.querySelectorAll(".reveal")];
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+  } else {
     const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+      (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.05, rootMargin: "0px 0px -4% 0px" },
     );
-
-    document
-      .querySelectorAll(
-        ".section-header, .feature-card, .step, .about-content, .about-specs .spec-card, .cta-card",
-      )
-      .forEach((element) => {
-        element.classList.add("reveal");
-        revealObserver.observe(element);
-      });
+    revealElements.forEach((element) => revealObserver.observe(element));
   }
 
-  const themeToggle = document.querySelector("#themeToggle");
-  if (themeToggle) {
-    const storedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    const initialTheme = storedTheme || (prefersDark ? "dark" : "light");
-
-    document.documentElement.setAttribute("data-theme", initialTheme);
-    themeToggle.setAttribute("aria-pressed", initialTheme === "dark");
-
-    themeToggle.addEventListener("click", () => {
-      const currentTheme = document.documentElement.getAttribute("data-theme");
-      const newTheme = currentTheme === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", newTheme);
-      localStorage.setItem("theme", newTheme);
-      themeToggle.setAttribute("aria-pressed", newTheme === "dark");
-    });
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 })();

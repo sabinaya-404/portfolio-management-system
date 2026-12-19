@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Portfolio Management System logo">
+  <rect width="48" height="48" rx="10" fill="#2563eb"/>
+  <rect x="11" y="25" width="6" height="11" rx="1.5" fill="#ffffff"/>
+  <rect x="21" y="18" width="6" height="18" rx="1.5" fill="#ffffff"/>
+  <rect x="31" y="11" width="6" height="25" rx="1.5" fill="#ffffff"/>
+  <rect x="9" y="38" width="30" height="2.5" rx="1.25" fill="#ffffff" opacity="0.75"/>
+</svg>
