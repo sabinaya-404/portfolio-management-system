@@ -12,7 +12,7 @@ $asset_path = $asset_path ?? 'assets/';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= htmlspecialchars($asset_path) ?>css/style.css?v=<?= (int) @filemtime(ROOT_PATH . 'assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars($asset_path) ?>css/style.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 
     <script>
         try {
