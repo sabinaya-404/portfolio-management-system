@@ -9,7 +9,7 @@ $asset_path = $asset_path ?? 'assets/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f4f6f7">
     <title><?= htmlspecialchars($page_title) ?> | Portfolio Manager</title>
-    <link rel="stylesheet" href="<?= htmlspecialchars($asset_path) ?>css/style.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($asset_path) ?>css/style.css?v=<?= (int) @filemtime(ROOT_PATH . 'assets/css/style.css') ?>">
 
     <script>
         try {
