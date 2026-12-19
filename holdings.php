@@ -391,9 +391,7 @@ require_once "includes/header.php";
                             <th scope="col">SYMBOL</th>
                             <th scope="col">COMPANY</th>
                             <th scope="col">SECTOR</th>
-                            <th scope="col" class="numeric-cell">QUANTITY</th>
                             <th scope="col" class="numeric-cell">PRICE</th>
-                            <th scope="col" class="numeric-cell">PURCHASE PRICE</th>
                             <th scope="col" class="numeric-cell">INVESTED AMOUNT</th>
                             <th scope="col" class="numeric-cell">MARKET VALUE</th>
                             <th scope="col" class="numeric-cell">PROFIT/LOSS</th>
@@ -405,10 +403,8 @@ require_once "includes/header.php";
                             <tr>
                                 <th scope="row"><?= htmlspecialchars($holding["symbol"]) ?></th>
                                 <td><?= htmlspecialchars($holding["company_name"]) ?></td>
-                                <td class="muted-cell"><?= htmlspecialchars($holding["sector"]) ?></td>
-                                <td class="numeric-cell"><?= number_format((int) $holding["quantity"]) ?></td>
+                                <td class="muted-cell sector-cell"><?= htmlspecialchars($holding["sector"]) ?></td>
                                 <td class="numeric-cell">Rs. <?= number_format((float) $holding["current_price"], 2) ?></td>
-                                <td class="numeric-cell">Rs. <?= number_format(!empty($holding['purchase_price']) ? (float) $holding['purchase_price'] : 0.0, 2) ?></td>
                                 <td class="numeric-cell">Rs. <?= number_format((float) $holding["invested_amount"], 2) ?></td>
                                 <?php $holding_percent = $total_value > 0 ? ((float) $holding["market_value"] / $total_value) * 100 : 0; ?>
                                 <td class="numeric-cell market-value-cell">
@@ -423,13 +419,21 @@ require_once "includes/header.php";
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"]) ?>">
                                         <input type="hidden" name="demat_id" value="<?= $demat_id ?>">
                                         <input type="hidden" name="holding_id" value="<?= (int) $holding["id"] ?>">
-                                        <label class="visually-hidden" for="quantity-<?= (int) $holding["id"] ?>">Quantity for <?= htmlspecialchars($holding["symbol"]) ?></label>
-                                        <input id="quantity-<?= (int) $holding["id"] ?>" class="holding-qty-input" name="quantity" type="number" min="1" step="1" inputmode="numeric" value="<?= (int) $holding["quantity"] ?>" required>
-                                        <label class="visually-hidden" for="edit_purchase_price-<?= (int) $holding["id"] ?>">Purchase price for <?= htmlspecialchars($holding["symbol"]) ?></label>
-                                        <input id="edit_purchase_price-<?= (int) $holding["id"] ?>" class="holding-price-input" name="purchase_price" type="number" min="0.01" step="0.01" inputmode="decimal"
-                                               value="<?= isset($holding['purchase_price']) ? htmlspecialchars($holding['purchase_price']) : '' ?>" required>
-                                        <button type="submit" name="action" value="edit" class="action-link" aria-label="Save <?= htmlspecialchars($holding["symbol"]) ?>">Save</button>
-                                        <button type="submit" name="action" value="delete" class="action-link-danger" data-delete-holding aria-label="Delete <?= htmlspecialchars($holding["symbol"]) ?> holding">Delete</button>
+                                        <div class="holding-edit-fields">
+                                            <div class="holding-edit-field">
+                                                <label for="quantity-<?= (int) $holding["id"] ?>">Qty</label>
+                                                <input id="quantity-<?= (int) $holding["id"] ?>" class="holding-qty-input" name="quantity" type="number" min="1" step="1" inputmode="numeric" value="<?= (int) $holding["quantity"] ?>" required>
+                                            </div>
+                                            <div class="holding-edit-field">
+                                                <label for="edit_purchase_price-<?= (int) $holding["id"] ?>">Purchase (Rs.)</label>
+                                                <input id="edit_purchase_price-<?= (int) $holding["id"] ?>" class="holding-price-input" name="purchase_price" type="number" min="0.01" step="0.01" inputmode="decimal"
+                                                       value="<?= isset($holding['purchase_price']) ? htmlspecialchars($holding['purchase_price']) : '' ?>" required>
+                                            </div>
+                                        </div>
+                                        <div class="holding-edit-buttons">
+                                            <button type="submit" name="action" value="edit" class="action-link" aria-label="Save <?= htmlspecialchars($holding["symbol"]) ?>">Save</button>
+                                            <button type="submit" name="action" value="delete" class="action-link-danger" data-delete-holding aria-label="Delete <?= htmlspecialchars($holding["symbol"]) ?> holding">Delete</button>
+                                        </div>
                                     </form>
                                 </td>
                             </tr>

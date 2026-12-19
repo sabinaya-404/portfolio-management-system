@@ -3375,22 +3375,59 @@ td .inline-form:first-child {
 }
 
 .holding-action-form {
-  align-items: center;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
 }
 
+.holding-edit-fields {
+  display: flex;
+  gap: 10px;
+}
+
+.holding-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.holding-edit-field label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.holding-edit-buttons {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+}
+
 .holding-actions-cell {
-  min-width: 280px;
+  min-width: 208px;
 }
 
 .holding-qty-input {
-  width: 92px;
+  width: 80px;
 }
 
 .holding-price-input {
-  width: 118px;
+  width: 108px;
+}
+
+.holdings-table-card .holdings-table {
+  min-width: 920px;
+}
+
+.holdings-table-card .holdings-table th,
+.holdings-table-card .holdings-table td {
+  font-size: 13px;
+  padding: 12px 10px;
+}
+
+.holdings-table .sector-cell {
+  min-width: 96px;
+  overflow-wrap: normal;
 }
 
 .pfl-avatar {
