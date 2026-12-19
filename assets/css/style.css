@@ -3480,3 +3480,190 @@ td .inline-form:first-child {
     padding: 16px;
   }
 }
+
+/* ---------- SaaS redesign v2: distinctive shell, dashboard band, auth ---------- */
+
+body {
+  background-image: radial-gradient(
+    900px 420px at 85% -120px,
+    color-mix(in srgb, var(--primary) 9%, transparent),
+    transparent 70%
+  );
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(
+    900px 420px at 85% -120px,
+    color-mix(in srgb, var(--primary) 14%, transparent),
+    transparent 70%
+  );
+}
+
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    var(--shell-sidebar-hover) 0%,
+    var(--shell-sidebar) 46%
+  );
+}
+
+.sidebar-nav .nav-link {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.dashboard-main > * {
+  animation: pageIn 340ms ease-out both;
+}
+
+.dashboard-main > *:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.dashboard-main > *:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.dashboard-main > *:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.dashboard-main > *:nth-child(n + 5) {
+  animation-delay: 180ms;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio-masthead.portfolio-masthead-open {
+  background:
+    radial-gradient(640px 300px at 88% -80px, rgba(91, 143, 214, 0.35), transparent 65%),
+    linear-gradient(125deg, #0d1a30 0%, #152641 58%, #1e3357 100%);
+  border: 1px solid #243a5e;
+  border-radius: var(--radius-lg);
+  color: #e8eef7;
+  padding: 26px 28px;
+}
+
+.portfolio-masthead.portfolio-masthead-open .portfolio-value-block strong {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-masthead.portfolio-masthead-open .portfolio-value-block span {
+  color: #a9bcd8;
+}
+
+.portfolio-masthead.portfolio-masthead-open .masthead-index {
+  border-left-color: rgba(219, 229, 243, 0.18);
+}
+
+.portfolio-masthead.portfolio-masthead-open .masthead-index strong {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-masthead.portfolio-masthead-open .masthead-index span,
+.portfolio-masthead.portfolio-masthead-open .masthead-index small {
+  color: #93a7c4;
+}
+
+.numeric-cell,
+.summary-card strong,
+.allocation-percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.holdings-table thead th {
+  background: var(--surface-muted);
+  letter-spacing: 0.03em;
+}
+
+.holdings-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.holdings-table tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
+.value-bar > span {
+  animation: barGrow 700ms ease-out both;
+  transform-origin: left center;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.demat-card-tile {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.demat-card-tile:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.auth-page {
+  background:
+    radial-gradient(720px 420px at 12% -80px, rgba(91, 143, 214, 0.22), transparent 65%),
+    radial-gradient(720px 420px at 88% 110%, rgba(43, 90, 160, 0.18), transparent 65%),
+    linear-gradient(160deg, #0d1a30 0%, #152641 55%, #1e3357 100%);
+}
+
+.auth-card {
+  border: 1px solid rgba(219, 229, 243, 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.35);
+}
+
+.pfl-header {
+  background: linear-gradient(
+    180deg,
+    var(--primary-soft) 0%,
+    var(--surface) 58%
+  );
+}
+
+.btn-primary:active,
+.primary-button:active,
+.btn-secondary:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-main > *,
+  .value-bar > span {
+    animation: none;
+  }
+
+  .demat-card-tile:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-masthead.portfolio-masthead-open {
+    padding: 20px 18px;
+  }
+}
