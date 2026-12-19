@@ -16,8 +16,8 @@ if (isset($_SESSION["user_id"])) {
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <script>document.documentElement.classList.add("js");</script>
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="DematLedger - record demat accounts, holdings, and portfolio totals in one place.">
-    <title>DematLedger | Demat portfolio records</title>
+    <meta name="description" content="Portfolio Manager - record demat accounts, holdings, and portfolio totals in one place.">
+    <title>Portfolio Manager | Demat portfolio records</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,9 +29,9 @@ if (isset($_SESSION["user_id"])) {
 
 <header class="site-header" role="banner">
     <div class="header-inner">
-        <a href="#home" class="logo" aria-label="DematLedger home">
+        <a href="#home" class="logo" aria-label="Portfolio Manager home">
             <img class="logo-img" src="assets/images/logo.svg" alt="" width="32" height="32">
-            <span class="logo-name">DematLedger</span>
+            <span class="logo-name">Portfolio Manager</span>
         </a>
 
         <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
@@ -75,8 +75,41 @@ if (isset($_SESSION["user_id"])) {
             </p>
         </div>
 
-        <aside class="hero-preview" aria-label="DematLedger dashboard preview">
-            <img src="assets/images/app-preview.jpg" alt="DematLedger dashboard showing portfolio summary, holdings by value, demat accounts, and recent IPO and news updates" width="1200" height="533">
+        <aside class="hero-preview" aria-label="Portfolio Manager record preview (illustrative data)">
+            <div class="ledger-head">
+                <span>Portfolio Record</span>
+                <span class="ledger-badge">Illustrative data</span>
+            </div>
+            <div class="ledger-summary">
+                <div>
+                    <span class="ledger-label">Demat accounts</span>
+                    <strong>2</strong>
+                </div>
+                <div>
+                    <span class="ledger-label">Holdings</span>
+                    <strong>3 records</strong>
+                </div>
+                <div>
+                    <span class="ledger-label">Total invested</span>
+                    <strong>Rs. 72,500</strong>
+                </div>
+            </div>
+            <div class="ledger-row ledger-row-head" aria-hidden="true">
+                <span>Company</span><span>Qty</span><span>Invested</span>
+            </div>
+            <div class="ledger-row">
+                <span>DALPHA</span><span>100</span><span>Rs. 40,000</span>
+            </div>
+            <div class="ledger-row">
+                <span>DBETA</span><span>50</span><span>Rs. 15,000</span>
+            </div>
+            <div class="ledger-row">
+                <span>DGAMMA</span><span>25</span><span>Rs. 17,500</span>
+            </div>
+            <div class="ledger-total">
+                <span>Total invested</span>
+                <strong>Rs. 72,500</strong>
+            </div>
         </aside>
     </div>
 </section>
@@ -139,8 +172,8 @@ if (isset($_SESSION["user_id"])) {
 <section class="section reveal" id="about" aria-labelledby="about-heading">
     <div class="container about-grid">
         <div class="about-copy">
-            <h2 id="about-heading">About DematLedger</h2>
-            <p>DematLedger is a local-first portfolio and demat tracker for personal record keeping. Record your accounts and holdings once, and your totals stay organized across accounts.</p>
+            <h2 id="about-heading">About Portfolio Manager</h2>
+            <p>Portfolio Manager is a local-first portfolio and demat tracker for personal record keeping. Record your accounts and holdings once, and your totals stay organized across accounts.</p>
             <p>Prices are saved in the system, so figures reflect your last stored prices. There is no live market feed and no trading connection, just a private record of what you own.</p>
         </div>
 
@@ -172,15 +205,15 @@ if (isset($_SESSION["user_id"])) {
 <footer class="site-footer reveal" role="contentinfo">
     <div class="container footer-inner">
         <div class="footer-brand">
-            <a href="#home" class="logo" aria-label="DematLedger home">
+            <a href="#home" class="logo" aria-label="Portfolio Manager home">
                 <img class="logo-img" src="assets/images/logo.svg" alt="" width="30" height="30">
-                <span class="logo-name">DematLedger</span>
+                <span class="logo-name">Portfolio Manager</span>
             </a>
             <p class="footer-desc">A simple ledger for demat accounts and holdings. Prices are entered and stored in the app.</p>
         </div>
 
         <div class="footer-meta">
-            <p>&copy; <?= date("Y") ?> DematLedger</p>
+            <p>&copy; <?= date("Y") ?> Portfolio Manager</p>
             <p>Personal record keeping only. Not a trading platform.</p>
             <p><a href="#home">Back to top</a></p>
         </div>
