@@ -17,6 +17,7 @@ $window_seconds = 300;
 $lockout_seconds = 1200;
 
 $message = "";
+$field_errors = [];
 $rate_limited = is_rate_limited($ip_address, $endpoint, $max_attempts, $window_seconds, $lockout_seconds);
 if ($rate_limited) {
     http_response_code(429);
@@ -30,7 +31,12 @@ if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
     if (!validate_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired or the request was invalid. Please try again.";
     } elseif (empty($email) || empty($password)) {
-        $message = "Please enter both email and password.";
+        if ($email === "") {
+            $field_errors["email"] = "Enter your email address.";
+        }
+        if ($password === "") {
+            $field_errors["password"] = "Enter your password.";
+        }
     } else {
         $stmt = $conn->prepare("SELECT id, name, password, role, account_status FROM users WHERE email = ? LIMIT 1");
         $stmt->bind_param("s", $email);
@@ -129,7 +135,10 @@ if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="name@example.com" required autocomplete="email">
+                <input type="email" id="email" name="email" placeholder="name@example.com" required autocomplete="email"<?= !empty($field_errors["email"]) ? ' aria-invalid="true" aria-describedby="email-error"' : '' ?>>
+                <?php if (!empty($field_errors["email"])): ?>
+                    <p class="field-error" id="email-error"><?= htmlspecialchars($field_errors["email"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <div class="form-group">
@@ -138,11 +147,14 @@ if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
                     <a href="forgot_password.php">Forgot password?</a>
                 </div>
                 <div class="password-field">
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password"<?= !empty($field_errors["password"]) ? ' aria-invalid="true" aria-describedby="password-error"' : '' ?>>
                     <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="eye-slash" d="M4 4l16 16"/></svg>
                     </button>
                 </div>
+                <?php if (!empty($field_errors["password"])): ?>
+                    <p class="field-error" id="password-error"><?= htmlspecialchars($field_errors["password"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">

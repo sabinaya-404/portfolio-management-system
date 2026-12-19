@@ -12,6 +12,7 @@ require_once "includes/logger.php";
 
 $message = "";
 $message_type = "error";
+$field_errors = [];
 
 $ip_address = get_client_ip();
 $endpoint = "register";
@@ -35,37 +36,48 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $confirm_password = $_POST["confirm_password"] ?? "";
 
 if (empty($name) || empty($email) || empty($password) || empty($confirm_password)) {
-            $message = "Please fill in all required fields.";
+            if ($name === "") {
+                $field_errors["name"] = "Enter your full name.";
+            }
+            if ($email === "") {
+                $field_errors["email"] = "Enter your email address.";
+            }
+            if ($password === "") {
+                $field_errors["password"] = "Enter a password.";
+            }
+            if ($confirm_password === "") {
+                $field_errors["confirm_password"] = "Repeat your password.";
+            }
         } else {
             record_failed_attempt($ip_address, $endpoint, $window_seconds);
 
             if (mb_strlen($name) > 100) {
-                $message = "Full name cannot exceed 100 characters.";
+                $field_errors["name"] = "Full name cannot exceed 100 characters.";
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $message = "Please enter a valid email address.";
+                $field_errors["email"] = "Please enter a valid email address.";
             } elseif (strlen($email) > 150) {
-                $message = "Email address cannot exceed 150 characters.";
+                $field_errors["email"] = "Email address cannot exceed 150 characters.";
             } elseif (strlen($password) < 8) {
-                $message = "Password must be at least 8 characters long.";
+                $field_errors["password"] = "Password must be at least 8 characters long.";
             } elseif (strlen($password) > 72) {
-                $message = "Password cannot exceed 72 characters.";
+                $field_errors["password"] = "Password cannot exceed 72 characters.";
             } elseif (!preg_match('/[A-Z]/', $password)) {
-                $message = "Password must contain at least one uppercase letter.";
+                $field_errors["password"] = "Password must contain at least one uppercase letter.";
             } elseif (!preg_match('/[a-z]/', $password)) {
-                $message = "Password must contain at least one lowercase letter.";
+                $field_errors["password"] = "Password must contain at least one lowercase letter.";
             } elseif (!preg_match('/\d/', $password)) {
-                $message = "Password must contain at least one digit.";
+                $field_errors["password"] = "Password must contain at least one digit.";
             } elseif (!preg_match('/[^A-Za-z0-9]/', $password)) {
-                $message = "Password must contain at least one special character.";
+                $field_errors["password"] = "Password must contain at least one special character.";
             } elseif ($password !== $confirm_password) {
-                $message = "Passwords do not match.";
+                $field_errors["confirm_password"] = "Passwords do not match.";
             } else {
                 $check = $conn->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
                 $check->bind_param("s", $email);
                 $check->execute();
 
                 if ($check->get_result()->num_rows > 0) {
-                    $message = "An account with this email already exists.";
+                    $field_errors["email"] = "An account with this email already exists.";
                 } else {
                     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
                     $stmt = $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
@@ -120,33 +132,45 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
 
             <div class="form-group">
                 <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" maxlength="100" placeholder="John Doe" required autocomplete="name">
+                <input type="text" id="name" name="name" maxlength="100" placeholder="John Doe" required autocomplete="name"<?= !empty($field_errors["name"]) ? ' aria-invalid="true" aria-describedby="name-error"' : '' ?>>
+                <?php if (!empty($field_errors["name"])): ?>
+                    <p class="field-error" id="name-error"><?= htmlspecialchars($field_errors["name"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" maxlength="150" placeholder="name@example.com" required autocomplete="email">
+                <input type="email" id="email" name="email" maxlength="150" placeholder="name@example.com" required autocomplete="email"<?= !empty($field_errors["email"]) ? ' aria-invalid="true" aria-describedby="email-error"' : '' ?>>
+                <?php if (!empty($field_errors["email"])): ?>
+                    <p class="field-error" id="email-error"><?= htmlspecialchars($field_errors["email"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
                 <div class="password-field">
-                    <input type="password" id="password" name="password" maxlength="72" placeholder="8-72 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password">
+                    <input type="password" id="password" name="password" maxlength="72" placeholder="8-72 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password"<?= !empty($field_errors["password"]) ? ' aria-invalid="true" aria-describedby="password-error"' : '' ?>>
                     <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="eye-slash" d="M4 4l16 16"/></svg>
                     </button>
                 </div>
                 <small class="form-help">8 to 72 characters with at least one uppercase letter, one lowercase letter, one digit, and one special character.</small>
+                <?php if (!empty($field_errors["password"])): ?>
+                    <p class="field-error" id="password-error"><?= htmlspecialchars($field_errors["password"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <div class="form-group">
                 <label for="confirm_password">Confirm Password</label>
                 <div class="password-field">
-                    <input type="password" id="confirm_password" name="confirm_password" maxlength="72" placeholder="Repeat your password" required autocomplete="new-password">
+                    <input type="password" id="confirm_password" name="confirm_password" maxlength="72" placeholder="Repeat your password" required autocomplete="new-password"<?= !empty($field_errors["confirm_password"]) ? ' aria-invalid="true" aria-describedby="confirm-password-error"' : '' ?>>
                     <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="eye-slash" d="M4 4l16 16"/></svg>
                     </button>
                 </div>
+                <?php if (!empty($field_errors["confirm_password"])): ?>
+                    <p class="field-error" id="confirm-password-error"><?= htmlspecialchars($field_errors["confirm_password"]) ?></p>
+                <?php endif; ?>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">

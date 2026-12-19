@@ -3460,8 +3460,14 @@ td .inline-form:first-child {
 
   .dashboard-header .theme-toggle-btn,
   .dashboard-header .mobile-nav-toggle {
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .action-link,
+  .action-link-danger {
+    min-height: 44px;
+    padding: 10px 12px;
   }
 
   .dashboard-header .user-profile {
@@ -3715,4 +3721,16 @@ td .inline-form:first-child {
 .portfolio-value-block strong {
   font-size: clamp(42px, 7vw, 72px);
   letter-spacing: -0.03em;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
 }
