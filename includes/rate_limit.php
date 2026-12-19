@@ -6,38 +6,7 @@
 
 require_once __DIR__ . "/logger.php";
 
-/**
- * Initialize the rate limiting table if it doesn't exist
- */
-function init_rate_limit_table() {
-    global $conn;
-
-    $create_table_sql = "CREATE TABLE IF NOT EXISTS rate_limits (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        ip_address VARCHAR(45) NOT NULL,
-        endpoint VARCHAR(50) NOT NULL,
-        attempt_count INT DEFAULT 0,
-        window_start TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        last_attempt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        locked_until TIMESTAMP NULL DEFAULT NULL,
-        INDEX idx_ip_endpoint (ip_address, endpoint),
-        INDEX idx_window_start (window_start)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
-
-    try {
-        $conn->query($create_table_sql);
-
-        $column_check = $conn->query("SHOW COLUMNS FROM rate_limits LIKE 'locked_until'");
-        if ($column_check && $column_check->num_rows === 0) {
-            $conn->query("ALTER TABLE rate_limits ADD COLUMN locked_until TIMESTAMP NULL DEFAULT NULL AFTER last_attempt");
-        }
-        if ($column_check) {
-            $column_check->close();
-        }
-    } catch (mysqli_sql_exception $e) {
-        log_error("Failed to create rate_limits table: " . $e->getMessage(), "init_rate_limit_table");
-    }
-}
+// The rate_limits table is defined in database/portfolio_management.sql.
 
 /**
  * Check if an IP address is rate limited for a specific endpoint
@@ -51,8 +20,6 @@ function init_rate_limit_table() {
  */
 function is_rate_limited($ip_address, $endpoint, $max_attempts = 5, $window_seconds = 300, $lockout_seconds = null) {
     global $conn;
-
-    init_rate_limit_table();
 
     $cleanup_sql = "DELETE FROM rate_limits
                     WHERE window_start < DATE_SUB(NOW(), INTERVAL ? SECOND)
@@ -164,8 +131,6 @@ function release_rate_limit_lock($lock_name) {
  */
 function record_failed_attempt($ip_address, $endpoint, $window_seconds, $max_attempts = null, $lockout_seconds = null) {
     global $conn;
-
-    init_rate_limit_table();
 
     $lock_name = get_rate_limit_lock_name($ip_address, $endpoint);
     acquire_rate_limit_lock($lock_name);
