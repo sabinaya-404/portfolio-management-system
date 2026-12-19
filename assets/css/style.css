@@ -524,7 +524,7 @@ a {
 }
 .sidebar-brand h2 {
   color: var(--shell-sidebar-text);
-  font-size: 15px;
+  font-size: 16px;
 }
 .sidebar-brand span {
   color: var(--shell-sidebar-muted);
@@ -546,7 +546,7 @@ a {
 }
 .nav-title {
   color: var(--shell-sidebar-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 6px 12px;
@@ -737,7 +737,7 @@ a {
 }
 .quick-actions span {
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 11px;
 }
 .quick-actions b {
   grid-column: 2;
@@ -1064,7 +1064,7 @@ a {
   border: 0;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 3px 0;
   text-decoration: none;
 }
@@ -1271,7 +1271,7 @@ a {
 }
 .holdings-empty-icon {
   color: var(--primary);
-  font-size: 25px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
@@ -1293,7 +1293,7 @@ a {
   justify-content: space-between;
 }
 .content-entry h3 {
-  font-size: 17px;
+  font-size: 18px;
   margin-top: 7px;
 }
 .content-entry time {
@@ -1333,7 +1333,7 @@ a {
 .timeline-date span {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 5px;
   text-transform: uppercase;
 }
@@ -1429,7 +1429,7 @@ a {
     gap: 14px;
   }
   .dashboard-header h1 {
-    font-size: 21px;
+    font-size: 20px;
     overflow-wrap: anywhere;
   }
   .header-actions {
@@ -1618,7 +1618,7 @@ a {
 .masthead-index span,
 .masthead-index small {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -1752,7 +1752,7 @@ a {
 .update-type {
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   padding: 4px 5px;
   text-align: center;
 }
@@ -1770,7 +1770,7 @@ a {
 .update-row time {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -2471,7 +2471,7 @@ body {
 }
 
 .holdings-account-card h2 {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 500;
 }
 
@@ -2578,7 +2578,7 @@ body {
 }
 
 .accounts-grid.account-register-grid .account-index {
-  font-size: 34px;
+  font-size: 32px;
 }
 
 .accounts-grid.account-register-grid .demat-tile-footer {
@@ -2619,7 +2619,7 @@ body {
 }
 
 .editorial-panel .timeline-date strong {
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 500;
 }
 
@@ -2958,7 +2958,7 @@ body {
 }
 
 .action-panel h3 {
-  font-size: 21px;
+  font-size: 20px;
   letter-spacing: -0.025em;
 }
 
@@ -3183,7 +3183,7 @@ body {
 
 .pfl-stat-num {
   display: block;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -3250,7 +3250,7 @@ body {
 
 .pfl-footnote {
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   margin: 0;
   text-align: center;
 }
