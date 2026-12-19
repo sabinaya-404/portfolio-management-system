@@ -47,8 +47,8 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
                 $message = "Email address cannot exceed 150 characters.";
             } elseif (strlen($password) < 8) {
                 $message = "Password must be at least 8 characters long.";
-            } elseif (strlen($password) > 16) {
-                $message = "Password cannot exceed 16 characters.";
+            } elseif (strlen($password) > 72) {
+                $message = "Password cannot exceed 72 characters.";
             } elseif (!preg_match('/[A-Z]/', $password)) {
                 $message = "Password must contain at least one uppercase letter.";
             } elseif (!preg_match('/[a-z]/', $password)) {
@@ -127,8 +127,8 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" maxlength="16" placeholder="8-16 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password">
-                <small class="form-help">8 to 16 characters with at least one uppercase letter, one lowercase letter, one digit, and one special character.</small>
+                <input type="password" id="password" name="password" maxlength="72" placeholder="8-72 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password">
+                <small class="form-help">8 to 72 characters with at least one uppercase letter, one lowercase letter, one digit, and one special character.</small>
             </div>
 
             <div class="form-group">

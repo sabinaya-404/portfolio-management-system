@@ -44,7 +44,7 @@ The project does not use a PHP framework, a JavaScript framework, or Composer pa
 The application includes:
 
 - Password hashing with PHP's `password_hash` and `password_verify`
-- Registration password policy: 8 to 16 characters with uppercase, lowercase, digit, and special character. Password reset uses the same rules with a 72-character maximum
+- Password policy on registration, reset, and profile change: 8 to 72 characters with uppercase, lowercase, digit, and special character
 - Prepared MySQLi statements
 - Session hardening and session ID regeneration on login and password reset
 - CSRF tokens on state-changing forms
