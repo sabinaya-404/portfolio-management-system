@@ -170,17 +170,6 @@ a {
   white-space: nowrap;
   width: 1px;
 }
-.auth-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
-  border-radius: 0;
-  box-shadow: none;
-  max-width: 480px;
-  min-width: 0;
-  padding: 24px;
-  width: 100%;
-}
 .auth-logo {
   margin-bottom: var(--space-5);
   text-align: left;
@@ -2495,14 +2484,6 @@ body {
   width: 5px;
 }
 
-.auth-card {
-  align-self: center;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
-  max-width: 520px;
-  padding: 28px 24px 0;
-}
-
 .auth-logo {
   margin-bottom: 34px;
 }
@@ -2796,12 +2777,6 @@ body {
 .auth-logo h1 {
   font-size: clamp(25px, 3vw, 34px);
   letter-spacing: -0.045em;
-}
-
-.auth-card {
-  flex: 0 1 520px;
-  max-width: min(520px, calc(100vw - 40px));
-  width: auto;
 }
 
 .admin-action-grid .primary-button {
@@ -3449,6 +3424,14 @@ td .inline-form:first-child {
 }
 
 .auth-card {
+  background: var(--surface);
+  min-width: 0;
+  align-self: center;
+  border-top: 2px solid var(--primary);
+  padding: 28px 24px 0;
+  flex: 0 1 520px;
+  max-width: min(520px, calc(100vw - 40px));
+  width: auto;
   border: 1px solid rgba(219, 229, 243, 0.16);
   border-radius: var(--radius-lg);
   box-shadow: 0 24px 48px rgba(2, 6, 23, 0.35);
