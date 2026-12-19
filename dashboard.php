@@ -135,8 +135,13 @@ require_once "includes/header.php";
         <?php if (!$allocation_rows): ?>
             <div class="empty-state">
                 <h4>No portfolio allocation yet</h4>
-                <p>Add a holding to see how recorded market value is distributed across companies.</p>
-                <a href="holdings.php" class="primary-button">Add first holding</a>
+                <?php if ($demat_count === 0): ?>
+                    <p>Link a Demat account, then add a holding to see how recorded market value is distributed across companies.</p>
+                    <a href="add_demat.php" class="primary-button">Link a Demat account</a>
+                <?php else: ?>
+                    <p>Add a holding to see how recorded market value is distributed across companies.</p>
+                    <a href="holdings.php?demat_id=<?= (int) $demat_rows[0]["id"] ?>" class="primary-button">Add first holding</a>
+                <?php endif; ?>
             </div>
         <?php else: ?>
             <div class="allocation-list">

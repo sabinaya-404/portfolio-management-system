@@ -3374,6 +3374,40 @@ td .inline-form:first-child {
   padding: 12px 14px;
 }
 
+.holding-action-form {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.holding-actions-cell {
+  min-width: 280px;
+}
+
+.holding-qty-input {
+  width: 92px;
+}
+
+.holding-price-input {
+  width: 118px;
+}
+
+.pfl-avatar {
+  overflow: visible;
+}
+
+.pfl-avatar img,
+.pfl-avatar-letter {
+  border-radius: 50%;
+}
+
+.pfl-avatar-edit {
+  bottom: -2px;
+  right: -2px;
+  z-index: 1;
+}
+
 @media (max-width: 640px) {
   .dashboard-header .header-actions {
     flex-wrap: nowrap;

@@ -214,12 +214,12 @@ require_once "../includes/header.php";
                                 </span>
                             </td>
                             <td>
-                                <a href="companies.php?edit=<?= (int) $company["id"] ?>" class="action-link">Edit</a>
+                                <a href="companies.php?edit=<?= (int) $company["id"] ?>" class="action-link" aria-label="Edit <?= htmlspecialchars($company["symbol"], ENT_QUOTES, "UTF-8") ?>">Edit</a>
                                 <form method="post" class="inline-form">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, "UTF-8") ?>">
                                     <input type="hidden" name="action" value="toggle">
                                     <input type="hidden" name="company_id" value="<?= (int) $company["id"] ?>">
-                                    <button type="submit" class="action-link<?= $company["status"] === "active" ? "-danger" : "" ?>">
+                                    <button type="submit" class="action-link<?= $company["status"] === "active" ? "-danger" : "" ?>" aria-label="<?= $company["status"] === "active" ? "Deactivate" : "Activate" ?> <?= htmlspecialchars($company["symbol"], ENT_QUOTES, "UTF-8") ?>">
                                         <?= $company["status"] === "active" ? "Deactivate" : "Activate" ?>
                                     </button>
                                 </form>

@@ -418,39 +418,18 @@ require_once "includes/header.php";
                                 <td class="numeric-cell">
                                     <?= number_format($holding['profit_loss'], 2) >= 0 ? '+' : '' ?>Rs. <?= number_format($holding['profit_loss'], 2) ?>
                                 </td>
-                                <td class="numeric-cell">
+                                <td class="numeric-cell holding-actions-cell">
                                     <form method="post" class="holding-action-form" data-holdings-form>
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"]) ?>">
                                         <input type="hidden" name="demat_id" value="<?= $demat_id ?>">
                                         <input type="hidden" name="holding_id" value="<?= (int) $holding["id"] ?>">
                                         <label class="visually-hidden" for="quantity-<?= (int) $holding["id"] ?>">Quantity for <?= htmlspecialchars($holding["symbol"]) ?></label>
-                                        <input id="quantity-<?= (int) $holding["id"] ?>" name="quantity" type="number" min="1" step="1" inputmode="numeric" value="<?= (int) $holding["quantity"] ?>" required>
-                                        <label for="edit_purchase_price-<?= (int) $holding["id"] ?>">Purchase Price (Rs.)</label>
-                                        <input id="edit_purchase_price-<?= (int) $holding["id"] ?>" name="purchase_price" type="number" min="0.01" step="0.01" inputmode="decimal"
+                                        <input id="quantity-<?= (int) $holding["id"] ?>" class="holding-qty-input" name="quantity" type="number" min="1" step="1" inputmode="numeric" value="<?= (int) $holding["quantity"] ?>" required>
+                                        <label class="visually-hidden" for="edit_purchase_price-<?= (int) $holding["id"] ?>">Purchase price for <?= htmlspecialchars($holding["symbol"]) ?></label>
+                                        <input id="edit_purchase_price-<?= (int) $holding["id"] ?>" class="holding-price-input" name="purchase_price" type="number" min="0.01" step="0.01" inputmode="decimal"
                                                value="<?= isset($holding['purchase_price']) ? htmlspecialchars($holding['purchase_price']) : '' ?>" required>
-                                    </div>
-                                </td>
-                                <td class="numeric-cell">
-                                    <div class="searchable-select" data-placeholder="Select company" data-company-id="<?= (int) $holding["company_id"] ?>" data-company-symbol="<?= htmlspecialchars($holding["symbol"] . " — " . $holding["company_name"]) ?>">
-                                        <input type="hidden" name="company_id" value="<?= (int) $holding["company_id"] ?>">
-                                        <div class="searchable-select-control" aria-haspopup="listbox" aria-expanded="false">
-                                            <div class="searchable-select-placeholder">Select company</div>
-                                            <div class="searchable-select-input">
-                                                <input type="text" role="combobox" aria-autocomplete="list" aria-controls="edit_company_id_listbox_<?= (int) $holding["id"] ?>" aria-activedescendant="" aria-expanded="false">
-                                            </div>
-                                            <div class="searchable-select-indicator">&vdash;</div>
-                                        </div>
-                                        <div class="searchable-select-menu" id="edit_company_id_listbox_<?= (int) $holding["id"] ?>" role="listbox" aria-hidden="true">
-                                            <?php foreach ($companies as $company): ?>
-                                                <div class="searchable-select-option" data-value="<?= (int) $company["id"] ?>" role="option">
-                                                    <?= htmlspecialchars($company["symbol"] . " — " . $company["company_name"]) ?>
-                                                </div>
-                                            <?php endforeach; ?>
-                                        </div>
-                                    </div>
-                                </td>
-                                        <button type="submit" name="action" value="edit" class="action-link">Save</button>
-                                        <button type="submit" name="action" value="delete" class="action-link-danger" data-delete-holding>Delete</button>
+                                        <button type="submit" name="action" value="edit" class="action-link" aria-label="Save <?= htmlspecialchars($holding["symbol"]) ?>">Save</button>
+                                        <button type="submit" name="action" value="delete" class="action-link-danger" data-delete-holding aria-label="Delete <?= htmlspecialchars($holding["symbol"]) ?> holding">Delete</button>
                                     </form>
                                 </td>
                             </tr>

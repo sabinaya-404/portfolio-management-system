@@ -128,6 +128,7 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" maxlength="16" placeholder="8-16 characters, include uppercase, lowercase, digit, special" required autocomplete="new-password">
+                <small class="form-help">8 to 16 characters with at least one uppercase letter, one lowercase letter, one digit, and one special character.</small>
             </div>
 
             <div class="form-group">

@@ -24,7 +24,7 @@ if ($rate_limited) {
 }
 
 if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
-    $email    = trim((string) ($_POST["email"] ?? ""));
+    $email    = strtolower(trim((string) ($_POST["email"] ?? "")));
     $password = (string) ($_POST["password"] ?? "");
 
     if (!validate_csrf_token($_POST["csrf_token"] ?? null)) {
