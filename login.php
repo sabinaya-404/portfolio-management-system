@@ -28,7 +28,7 @@ if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
     $email    = strtolower(trim((string) ($_POST["email"] ?? "")));
     $password = (string) ($_POST["password"] ?? "");
 
-    if (!validate_csrf_token($_POST["csrf_token"] ?? null)) {
+    if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired or the request was invalid. Please try again.";
     } elseif (empty($email) || empty($password)) {
         if ($email === "") {

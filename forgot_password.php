@@ -27,7 +27,7 @@ if (is_rate_limited($ip_address, $endpoint, $max_attempts, $window_seconds)) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $message === "") {
-    if (!validate_csrf_token($_POST["csrf_token"] ?? null)) {
+    if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired or the request was invalid. Please try again.";
     } else {
         record_failed_attempt($ip_address, $endpoint, $window_seconds);

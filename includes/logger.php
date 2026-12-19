@@ -36,12 +36,4 @@ if (!function_exists('log_info')) {
     }
 }
 
-if (!function_exists('validate_csrf_token')) {
-
-    function validate_csrf_token(?string $token): bool {
-        return !empty($token)
-            && !empty($_SESSION["csrf_token"])
-            && hash_equals((string) $_SESSION["csrf_token"], (string) $token);
-    }
-}
 ?>

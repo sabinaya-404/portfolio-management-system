@@ -26,7 +26,7 @@ if (empty($token)) {
         $message = "This password reset link is invalid or has expired.";
         $message_type = "error";
     } elseif ($_SERVER["REQUEST_METHOD"] === "POST") {
-        if (!validate_csrf_token($_POST["csrf_token"] ?? null)) {
+        if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
             $message = "Your session expired or the request was invalid. Please try again.";
             $message_type = "error";
         } else {
