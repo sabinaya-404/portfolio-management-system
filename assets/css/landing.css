@@ -251,7 +251,7 @@ button:focus-visible {
 /* ---------- Hero ---------- */
 
 .hero {
-  background: linear-gradient(120deg, #0d1a30 0%, #152641 55%, #1e3357 100%);
+  background: #152641;
   color: #ffffff;
   padding: 48px 0 36px;
 }
@@ -730,26 +730,6 @@ button:focus-visible {
   position: relative;
 }
 
-.hero::before {
-  background-image:
-    linear-gradient(rgba(219, 229, 243, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(219, 229, 243, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-  content: "";
-  inset: 0;
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 25%, transparent 78%);
-  pointer-events: none;
-  position: absolute;
-}
-
-.hero::after {
-  background: radial-gradient(560px 300px at 82% 8%, rgba(91, 143, 214, 0.32), transparent 65%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -784,7 +764,7 @@ button:focus-visible {
 }
 
 .cta-card {
-  background: linear-gradient(120deg, #0d1a30 0%, #152641 58%, #1e3357 100%);
+  background: #152641;
   border: 1px solid #243a5e;
   color: #e8eef7;
 }

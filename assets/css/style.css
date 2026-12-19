@@ -3329,7 +3329,16 @@ textarea {
   align-items: center;
   border-radius: var(--radius-md);
   display: flex;
-  min-height: 40px;
+  min-height: 36px;
+}
+
+.nav-title {
+  margin: 24px 12px 8px;
+  padding: 0;
+}
+
+.nav-group:first-child .nav-title {
+  margin-top: 4px;
 }
 
 .action-link,
@@ -3483,28 +3492,8 @@ td .inline-form:first-child {
 
 /* ---------- SaaS redesign v2: distinctive shell, dashboard band, auth ---------- */
 
-body {
-  background-image: radial-gradient(
-    900px 420px at 85% -120px,
-    color-mix(in srgb, var(--primary) 9%, transparent),
-    transparent 70%
-  );
-}
-
-[data-theme="dark"] body {
-  background-image: radial-gradient(
-    900px 420px at 85% -120px,
-    color-mix(in srgb, var(--primary) 14%, transparent),
-    transparent 70%
-  );
-}
-
 .sidebar {
-  background: linear-gradient(
-    180deg,
-    var(--shell-sidebar-hover) 0%,
-    var(--shell-sidebar) 46%
-  );
+  background: var(--shell-sidebar);
 }
 
 .sidebar-nav .nav-link {
@@ -3546,9 +3535,7 @@ body {
 }
 
 .portfolio-masthead.portfolio-masthead-open {
-  background:
-    radial-gradient(640px 300px at 88% -80px, rgba(91, 143, 214, 0.35), transparent 65%),
-    linear-gradient(125deg, #0d1a30 0%, #152641 58%, #1e3357 100%);
+  background: #152641;
   border: 1px solid #243a5e;
   border-radius: var(--radius-lg);
   color: #e8eef7;
@@ -3625,10 +3612,7 @@ body {
 }
 
 .auth-page {
-  background:
-    radial-gradient(720px 420px at 12% -80px, rgba(91, 143, 214, 0.22), transparent 65%),
-    radial-gradient(720px 420px at 88% 110%, rgba(43, 90, 160, 0.18), transparent 65%),
-    linear-gradient(160deg, #0d1a30 0%, #152641 55%, #1e3357 100%);
+  background: #152641;
 }
 
 .auth-card {
@@ -3639,11 +3623,7 @@ body {
 }
 
 .pfl-header {
-  background: linear-gradient(
-    180deg,
-    var(--primary-soft) 0%,
-    var(--surface) 58%
-  );
+  background: var(--surface);
 }
 
 .btn-primary:active,
