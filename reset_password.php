@@ -70,29 +70,12 @@ if (empty($token)) {
         }
     }
 }
+$page_title = "Set New Password";
+$auth_title = "Create New Password";
+$auth_subtitle = "Set a secure password for your account";
+$auth_password_toggle = true;
+require_once "includes/auth-header.php";
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f6f9">
-    <title>Set New Password | Portfolio Management System</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/style.css') ?>">
-</head>
-<body>
-
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<main id="main-content" class="auth-page">
-    <div class="auth-card">
-        <div class="auth-logo">
-            <div class="brand-icon">P</div>
-            <h1>Create New Password</h1>
-            <p>Set a secure password for your account</p>
-        </div>
 
         <?php if (!empty($message)): ?>
             <div class="alert <?= $message_type === 'success' ? 'alert-success' : 'alert-error' ?>" role="<?= $message_type === 'success' ? 'status' : 'alert' ?>" aria-live="polite">
@@ -133,9 +116,4 @@ if (empty($token)) {
         <div class="auth-footer">
             <a href="login.php">Back to Sign In</a>
         </div>
-    </main>
-</div>
-
-<script src="assets/js/password-toggle.js" defer></script>
-</body>
-</html>
+<?php require_once "includes/auth-footer.php"; ?>
