@@ -3629,7 +3629,7 @@ td .inline-form:first-child {
 .btn-primary:active,
 .primary-button:active,
 .btn-secondary:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
