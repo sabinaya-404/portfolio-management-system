@@ -20,7 +20,7 @@ if (isset($_SESSION["user_id"])) {
     <title>Portfolio Manager | Demat portfolio records</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/landing.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/landing.css') ?>">
 </head>
 <body>
@@ -66,7 +66,6 @@ if (isset($_SESSION["user_id"])) {
 <section class="hero" id="home" aria-labelledby="hero-heading">
     <div class="container hero-inner">
         <div class="hero-copy">
-            <p class="hero-eyebrow">Personal Demat &amp; Holdings Ledger</p>
             <h1 id="hero-heading">Keep demat and holdings records in one place.</h1>
             <p class="hero-text">Record your demat accounts and holdings, and track invested amount, market value, and profit or loss from stored company prices.</p>
             <p class="hero-actions">
