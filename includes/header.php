@@ -33,7 +33,6 @@ $asset_path = $asset_path ?? 'assets/';
         
         <header class="dashboard-header">
             <div>
-                <p class="page-label"><?= htmlspecialchars($page_category ?? 'OVERVIEW') ?></p>
                 <h1><?= htmlspecialchars($page_heading ?? $page_title) ?></h1>
             </div>
 

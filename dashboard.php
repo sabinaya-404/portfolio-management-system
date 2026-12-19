@@ -128,10 +128,8 @@ require_once "includes/header.php";
     <div class="dashboard-card open-panel allocation-panel">
         <div class="card-header">
             <div>
-                <p class="section-kicker">Allocation</p>
                 <h3>Where the portfolio sits</h3>
             </div>
-            <span class="panel-index">01</span>
             <a href="export_holdings.php" class="view-link">Export CSV</a>
         </div>
         <?php if (!$allocation_rows): ?>
@@ -162,7 +160,6 @@ require_once "includes/header.php";
     <div class="dashboard-card open-panel account-panel">
         <div class="card-header">
             <div>
-                <p class="section-kicker">Accounts</p>
                 <h3>Demat register</h3>
             </div>
             <a href="my_demat.php" class="view-link">All accounts</a>
@@ -190,7 +187,7 @@ require_once "includes/header.php";
 <div class="dashboard-lower-grid">
     <section class="dashboard-card open-panel update-panel" aria-labelledby="updates-heading">
         <div class="card-header">
-            <div><p class="section-kicker">Published information</p><h3 id="updates-heading">Recent updates</h3></div>
+            <div><h3 id="updates-heading">Recent updates</h3></div>
             <a href="ipo-news.php" class="view-link">Open feed</a>
         </div>
         <?php if (!$recent_updates): ?>
@@ -208,7 +205,6 @@ require_once "includes/header.php";
         <?php endif; ?>
     </section>
     <aside class="dashboard-card open-panel action-panel">
-        <p class="section-kicker">Next move</p>
         <h3>Keep the register current.</h3>
         <p>Link an account or add a position whenever your records change.</p>
         <div class="action-stack">

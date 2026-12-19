@@ -59,7 +59,6 @@ require_once "includes/header.php";
 <section class="dashboard-card open-panel directory-panel" aria-labelledby="companies-heading">
     <div class="card-header">
         <div>
-            <p class="holdings-eyebrow">Market directory</p>
             <h2 id="companies-heading">Companies</h2>
         </div>
         <span class="muted-cell"><?= number_format(count($companies)) ?> result<?= count($companies) === 1 ? "" : "s" ?></span>

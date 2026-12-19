@@ -269,7 +269,6 @@ require_once "includes/header.php";
 
 <div class="holdings-toolbar">
     <div>
-        <p class="holdings-eyebrow">Selected account</p>
         <h2 class="holdings-title"><?= $demat ? htmlspecialchars($demat["account_name"]) : "Choose a Demat account" ?></h2>
         <?php if ($demat): ?>
             <p class="holdings-subtitle">
@@ -295,7 +294,6 @@ require_once "includes/header.php";
 <?php else: ?>
     <section class="holdings-account-card dashboard-card open-panel" aria-labelledby="account-details-heading">
         <div>
-            <p class="holdings-eyebrow">Account identity</p>
             <h2 id="account-details-heading"><?= htmlspecialchars($demat["account_name"]) ?></h2>
         </div>
         <dl class="holdings-account-details">
@@ -345,7 +343,6 @@ require_once "includes/header.php";
     <section class="dashboard-card open-panel holdings-table-card" aria-labelledby="holdings-table-heading">
         <div class="card-header">
             <div>
-                <p class="holdings-eyebrow">Position register</p>
                 <h2 id="holdings-table-heading">Recorded holdings</h2>
             </div>
             <a href="my_demat.php" class="view-link">Switch account →</a>

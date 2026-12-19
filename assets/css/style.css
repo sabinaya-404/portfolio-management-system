@@ -3275,3 +3275,137 @@ body {
     width: 72px;
   }
 }
+
+/* ---------- UI redesign: blue-slate system, comfortable density ---------- */
+
+::selection {
+  background: var(--primary-soft);
+}
+
+.holdings-table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.btn-primary,
+.primary-button,
+.btn-secondary,
+.btn-danger {
+  align-items: center;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .primary-button {
+  background: #2b5aa0;
+  border-color: #2b5aa0;
+  color: #ffffff;
+}
+
+input,
+select {
+  border-radius: var(--radius-md);
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+textarea {
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.dashboard-card,
+.summary-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+}
+
+.sidebar-nav .nav-link {
+  align-items: center;
+  border-radius: var(--radius-md);
+  display: flex;
+  min-height: 40px;
+}
+
+.action-link,
+.action-link-danger {
+  align-items: center;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.action-link:hover,
+.action-link-danger:hover {
+  background: var(--surface-muted);
+  text-decoration: none;
+}
+
+.inline-form {
+  display: inline-flex;
+}
+
+td .inline-form {
+  margin-left: 10px;
+}
+
+td .inline-form:first-child {
+  margin-left: 0;
+}
+
+.holdings-table {
+  min-width: 0;
+}
+
+.holdings-table-card .holdings-table {
+  min-width: 880px;
+}
+
+.holdings-table th,
+.holdings-table td {
+  padding: 12px 14px;
+}
+
+@media (max-width: 640px) {
+  .dashboard-header .header-actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .dashboard-header .theme-toggle-btn,
+  .dashboard-header .mobile-nav-toggle {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+
+  .dashboard-header .user-profile {
+    border-left: 0;
+    margin-left: auto;
+    padding-left: 0;
+  }
+
+  .portfolio-masthead.portfolio-masthead-open .masthead-index {
+    align-items: baseline;
+    border-left: 0;
+    flex-direction: row;
+    gap: 12px;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .metric-strip .summary-card,
+  .summary-grid .summary-card {
+    min-height: 0;
+    padding: 16px;
+  }
+}
