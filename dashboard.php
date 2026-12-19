@@ -95,8 +95,8 @@ require_once "includes/header.php";
         <span>Calculated from recorded holdings and current company prices</span>
     </div>
     <div class="masthead-index" aria-label="Portfolio index">
-        <span>INDEX</span>
-        <strong><?= str_pad((string) $demat_count, 2, "0", STR_PAD_LEFT) ?></strong>
+        <span>Index</span>
+        <strong><?= $demat_count ?></strong>
         <small>linked accounts</small>
     </div>
 </section>
@@ -108,7 +108,7 @@ require_once "includes/header.php";
         <small>Across <?= number_format($holding_count) ?> recorded positions</small>
     </div>
     <div class="summary-card">
-        <span>TOTAL INVESTED AMOUNT</span>
+        <span>Total invested amount</span>
         <strong>Rs. <?= number_format($total_invested, 2) ?></strong>
         <small>Sum of quantity × purchase price</small>
     </div>

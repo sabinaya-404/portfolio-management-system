@@ -193,12 +193,12 @@ require_once "../includes/header.php";
                 <caption class="visually-hidden">Companies managed by administrators</caption>
                 <thead>
                     <tr>
-                        <th scope="col">SYMBOL</th>
-                        <th scope="col">COMPANY</th>
-                        <th scope="col">SECTOR</th>
-                        <th scope="col" class="numeric-cell">PRICE</th>
-                        <th scope="col">STATUS</th>
-                        <th scope="col">ACTIONS</th>
+                        <th scope="col">Symbol</th>
+                        <th scope="col">Company</th>
+                        <th scope="col">Sector</th>
+                        <th scope="col" class="numeric-cell">Price</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>

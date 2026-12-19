@@ -90,24 +90,24 @@ if (isset($_SESSION["user_id"])) {
                 </div>
                 <div>
                     <span class="ledger-label">Total invested</span>
-                    <strong>Rs. 72,500</strong>
+                    <strong>Rs. 72,500.00</strong>
                 </div>
             </div>
             <div class="ledger-row ledger-row-head" aria-hidden="true">
                 <span>Company</span><span>Qty</span><span>Invested</span>
             </div>
             <div class="ledger-row">
-                <span>DALPHA</span><span>100</span><span>Rs. 40,000</span>
+                <span>DALPHA</span><span>100</span><span>Rs. 40,000.00</span>
             </div>
             <div class="ledger-row">
-                <span>DBETA</span><span>50</span><span>Rs. 15,000</span>
+                <span>DBETA</span><span>50</span><span>Rs. 15,000.00</span>
             </div>
             <div class="ledger-row">
-                <span>DGAMMA</span><span>25</span><span>Rs. 17,500</span>
+                <span>DGAMMA</span><span>25</span><span>Rs. 17,500.00</span>
             </div>
             <div class="ledger-total">
                 <span>Total invested</span>
-                <strong>Rs. 72,500</strong>
+                <strong>Rs. 72,500.00</strong>
             </div>
         </aside>
     </div>

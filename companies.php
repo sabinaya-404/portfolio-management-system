@@ -94,11 +94,11 @@ require_once "includes/header.php";
                 <caption class="visually-hidden">Listed companies and current prices</caption>
                 <thead>
                     <tr>
-                        <th scope="col">SYMBOL</th>
-                        <th scope="col">COMPANY</th>
-                        <th scope="col">SECTOR</th>
-                        <th scope="col" class="numeric-cell">CURRENT PRICE</th>
-                        <th scope="col">STATUS</th>
+                        <th scope="col">Symbol</th>
+                        <th scope="col">Company</th>
+                        <th scope="col">Sector</th>
+                        <th scope="col" class="numeric-cell">Current price</th>
+                        <th scope="col">Status</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -3674,3 +3674,40 @@ td .inline-form:first-child {
 .admin-action-grid > *:hover {
   background: var(--surface-muted);
 }
+
+/* ---------- Unslop type pass: sentence-case labels, tracking floors ---------- */
+
+.nav-title,
+.summary-card span,
+.status-badge,
+.status,
+.timeline-date span,
+.sidebar-brand span,
+.section-kicker,
+.holdings-table th,
+.masthead-index span,
+.masthead-index small {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.nav-title,
+.summary-card span,
+.status-badge,
+.status {
+  font-weight: 500;
+}
+
+.holdings-table th {
+  font-weight: 600;
+}
+
+.auth-logo h1,
+.dashboard-header h1 {
+  letter-spacing: -0.02em;
+}
+
+.portfolio-value-block strong {
+  font-size: clamp(42px, 7vw, 72px);
+  letter-spacing: -0.03em;
+}

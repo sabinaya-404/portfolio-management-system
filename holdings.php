@@ -314,27 +314,27 @@ require_once "includes/header.php";
 
     <section class="summary-grid holdings-summary-grid" aria-label="Holdings summary">
         <div class="summary-card">
-            <span>SECURITIES HELD</span>
+            <span>Securities held</span>
             <strong><?= number_format(count($holdings)) ?></strong>
             <small>Recorded positions in this account</small>
         </div>
         <div class="summary-card">
-            <span>TOTAL INVESTED AMOUNT</span>
+            <span>Total invested amount</span>
             <strong>Rs. <?= number_format($total_invested, 2) ?></strong>
             <small>Quantity × purchase price</small>
         </div>
         <div class="summary-card">
-            <span>ESTIMATED MARKET VALUE</span>
+            <span>Estimated market value</span>
             <strong>Rs. <?= number_format($total_value, 2) ?></strong>
             <small>Based on current listed prices</small>
         </div>
         <div class="summary-card">
-            <span>TOTAL PROFIT/LOSS</span>
+            <span>Total profit/loss</span>
             <strong><?= $total_profit_loss >= 0 ? '+' : '' ?>Rs. <?= number_format($total_profit_loss, 2) ?></strong>
             <small>Based on purchase vs current prices</small>
         </div>
         <div class="summary-card">
-            <span>ACCOUNT STATUS</span>
+            <span>Account status</span>
             <strong class="holdings-status">Active</strong>
             <small>Account access verified</small>
         </div>
@@ -388,14 +388,14 @@ require_once "includes/header.php";
                     <caption class="visually-hidden">Holdings for <?= htmlspecialchars($demat["account_name"]) ?></caption>
                     <thead>
                         <tr data-holding-row>
-                            <th scope="col">SYMBOL</th>
-                            <th scope="col">COMPANY</th>
-                            <th scope="col">SECTOR</th>
-                            <th scope="col" class="numeric-cell">PRICE</th>
-                            <th scope="col" class="numeric-cell">INVESTED AMOUNT</th>
-                            <th scope="col" class="numeric-cell">MARKET VALUE</th>
-                            <th scope="col" class="numeric-cell">PROFIT/LOSS</th>
-                            <th scope="col" class="numeric-cell">ACTIONS</th>
+                            <th scope="col">Symbol</th>
+                            <th scope="col">Company</th>
+                            <th scope="col">Sector</th>
+                            <th scope="col" class="numeric-cell">Price</th>
+                            <th scope="col" class="numeric-cell">Invested amount</th>
+                            <th scope="col" class="numeric-cell">Market value</th>
+                            <th scope="col" class="numeric-cell">Profit/loss</th>
+                            <th scope="col" class="numeric-cell">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
