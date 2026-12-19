@@ -26,29 +26,57 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!preg_match('/^[0-9]{16}$/', $boid)) {
         $message = "BOID must be exactly 16 numeric digits.";
     } else {
-        $check = $conn->prepare("SELECT id FROM demat_accounts WHERE boid = ? AND user_id = ? LIMIT 1");
-        $check->bind_param("si", $boid, $current_user_id);
-        $check->execute();
+        $conn->begin_transaction();
+        try {
+            // Lock the user row so concurrent requests for the same user
+            // cannot both pass the account-count check.
+            $lock_stmt = $conn->prepare("SELECT id FROM users WHERE id = ? FOR UPDATE");
+            $lock_stmt->bind_param("i", $current_user_id);
+            $lock_stmt->execute();
+            $lock_stmt->close();
 
-        if ($check->get_result()->num_rows > 0) {
-            $message = "A Demat account with this BOID already exists for your account.";
-        } else {
-            $stmt = $conn->prepare(
-                "INSERT INTO demat_accounts (user_id, account_name, account_holder, broker_name, boid)
-                 VALUES (?, ?, ?, ?, ?)"
-            );
-            $stmt->bind_param("issss", $current_user_id, $account_name, $account_holder, $broker_name, $boid);
-            
-            if ($stmt->execute()) {
-                $_SESSION['flash_success'] = "Demat account '{$account_name}' linked successfully!";
-                header("Location: my_demat.php");
-                exit;
+            $count_stmt = $conn->prepare("SELECT COUNT(*) AS total FROM demat_accounts WHERE user_id = ?");
+            $count_stmt->bind_param("i", $current_user_id);
+            $count_stmt->execute();
+            $demat_count = (int) $count_stmt->get_result()->fetch_assoc()["total"];
+            $count_stmt->close();
+
+            if ($demat_count >= 10) {
+                $conn->rollback();
+                $message = "You have reached the maximum of 10 Demat accounts. Delete an existing account before adding another.";
             } else {
-                $message = "Failed to add Demat account. Please try again.";
+                $check = $conn->prepare("SELECT id FROM demat_accounts WHERE boid = ? AND user_id = ? LIMIT 1");
+                $check->bind_param("si", $boid, $current_user_id);
+                $check->execute();
+                $boid_exists = $check->get_result()->num_rows > 0;
+                $check->close();
+
+                if ($boid_exists) {
+                    $conn->rollback();
+                    $message = "A Demat account with this BOID already exists for your account.";
+                } else {
+                    $stmt = $conn->prepare(
+                        "INSERT INTO demat_accounts (user_id, account_name, account_holder, broker_name, boid)
+                         VALUES (?, ?, ?, ?, ?)"
+                    );
+                    $stmt->bind_param("issss", $current_user_id, $account_name, $account_holder, $broker_name, $boid);
+
+                    if ($stmt->execute()) {
+                        $stmt->close();
+                        $conn->commit();
+                        $_SESSION['flash_success'] = "Demat account '{$account_name}' linked successfully!";
+                        header("Location: my_demat.php");
+                        exit;
+                    }
+                    $stmt->close();
+                    $conn->rollback();
+                    $message = "Failed to add Demat account. Please try again.";
+                }
             }
-            $stmt->close();
+        } catch (mysqli_sql_exception $e) {
+            $conn->rollback();
+            $message = "Failed to add Demat account. Please try again.";
         }
-        $check->close();
     }
 }
 
