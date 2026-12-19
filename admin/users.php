@@ -5,6 +5,13 @@ $message = "";
 $message_type = "error";
 $search = trim((string) ($_GET["search"] ?? ""));
 
+$flash = $_SESSION["admin_users_flash"] ?? null;
+unset($_SESSION["admin_users_flash"]);
+if ($flash) {
+    $message = (string) ($flash["message"] ?? "");
+    $message_type = !empty($flash["success"]) ? "success" : "error";
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired. Refresh the page and try again.";
@@ -66,6 +73,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     }
+
+    $_SESSION["admin_users_flash"] = ["message" => $message, "success" => $message_type === "success"];
+    header("Location: users.php");
+    exit;
 }
 
 $query = "SELECT id, name, email, role, account_status, last_login_at, created_at FROM users";
