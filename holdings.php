@@ -280,6 +280,9 @@ require_once "includes/header.php";
         <?php endif; ?>
     </div>
     <a href="my_demat.php" class="btn-primary holdings-toolbar-action">← My Demat</a>
+    <?php if ($demat): ?>
+        <a href="export_holdings.php?demat_id=<?= $demat_id ?>" class="btn-secondary holdings-toolbar-action">Export CSV</a>
+    <?php endif; ?>
 </div>
 
 <?php if (!$demat): ?>

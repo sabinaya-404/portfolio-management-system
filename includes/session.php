@@ -35,4 +35,15 @@ if (!function_exists("verify_csrf_token")) {
             && hash_equals((string) $_SESSION["csrf_token"], (string) $token);
     }
 }
+
+if (!function_exists("csv_safe_cell")) {
+    function csv_safe_cell(mixed $value): string
+    {
+        $str = (string) $value;
+        if ($str !== "" && preg_match('/^[=+\-@\t\r]/', $str)) {
+            return "'" . $str;
+        }
+        return $str;
+    }
+}
 ?>

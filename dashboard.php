@@ -132,6 +132,7 @@ require_once "includes/header.php";
                 <h3>Where the portfolio sits</h3>
             </div>
             <span class="panel-index">01</span>
+            <a href="export_holdings.php" class="view-link">Export CSV</a>
         </div>
         <?php if (!$allocation_rows): ?>
             <div class="empty-state">
