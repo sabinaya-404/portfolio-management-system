@@ -12,3 +12,12 @@ Thumbs.db
 
 *.log
 *.tmp
+
+# Local configuration and logs (copy from the example files; see README)
+config/database.php
+config/mail.php
+logs/
+
+# Local database dumps, except the tracked schema and demo seed
+*.sql
+!database/portfolio_management.sql

@@ -1,20 +1,18 @@
 # Portfolio Management System
 
-A simple web application for managing Demat accounts, stock holdings, and portfolio information.
+A web application for managing Demat accounts, stock holdings, and portfolio information. It was built as a BCA college project with procedural PHP, MySQL/MariaDB, HTML, CSS, and vanilla JavaScript for local use with XAMPP.
 
-This project was created as a BCA college project using procedural PHP, MySQL/MariaDB, HTML, CSS, and vanilla JavaScript. It is intended for local use with XAMPP.
+Prices are company-level: each company has one `current_price` maintained by an administrator, and every holding in that company is valued with it. There is no per-holding current price and no live market data.
 
 ## Features
 
 ### User features
 
-- User registration and login
-- Logout and session-based authentication
-- Password reset
-- Multiple Demat account management
-- Add, edit, view, and delete holdings
-- Purchase price and current market value tracking
-- Portfolio profit/loss calculations
+- Registration and login with session-based authentication
+- Password reset by email link (see the local-development note below)
+- Up to 10 Demat accounts per user, with add, edit, and delete
+- Holdings per Demat account, with quantity and purchase price
+- Portfolio totals and profit/loss based on company prices
 - Company directory with search and status filtering
 - Published IPO and financial news
 - Light and dark theme toggle
@@ -23,102 +21,83 @@ This project was created as a BCA college project using procedural PHP, MySQL/Ma
 
 Administrators can:
 
-- Manage companies
-- Activate or deactivate companies
-- Manage IPO and news entries
-- Publish or unpublish content
-- View and manage user roles
-- View portfolio and system reports
+- Manage companies and maintain each company's current price
+- Activate or deactivate companies (existing holdings stay visible and valued; new holdings in inactive companies are blocked)
+- Add, edit, publish, unpublish, and delete IPO/news entries
 - Import news from an RSS feed
+- Enable or disable user accounts and change user roles (an admin cannot disable or demote their own account, or remove the last active admin)
+- View portfolio and system reports
 
 ## Technology stack
 
-- PHP 8.x
+- PHP 8.x with MySQLi
 - MySQL or MariaDB
-- MySQLi
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Composer
-- PHPMailer
-- XAMPP
+- HTML5, CSS3, and vanilla JavaScript
+- XAMPP for local development
 
-The project does not use a PHP framework or JavaScript framework.
+The project does not use a PHP framework, a JavaScript framework, or Composer packages. There is no `vendor/` directory.
 
-## Security highlights
+## Security controls
 
 The application includes:
 
-- Password hashing with PHP's password functions
+- Password hashing with PHP's `password_hash` and `password_verify`
+- Registration password policy: 8 to 16 characters with uppercase, lowercase, digit, and special character. Password reset uses the same rules with a 72-character maximum
 - Prepared MySQLi statements
-- Session hardening settings
-- CSRF protection for state-changing forms
+- Session hardening and session ID regeneration on login and password reset
+- CSRF tokens on state-changing forms
 - Ownership checks for user Demat accounts and holdings
 - Database-backed administrator authorization
-- Login rate limiting
-- Expiring, hashed password-reset tokens
+- Login and registration rate limiting, plus rate limiting on password reset requests
+- Password-reset tokens stored only as SHA-256 hashes, expiring after 1 hour, with previous tokens for the user invalidated
 - Escaped output for values displayed in HTML
 
-This is a college project for local development and demonstration. It should not be treated as a production financial service.
+This is a college project for local development and demonstration. It is not production software: there is no HTTPS setup, email verification, or email-change flow.
 
 ## Project structure
 
 ```text
 /
-├── admin/                  Administrator pages
-├── assets/
-│   ├── css/                Stylesheets
-│   └── js/                 Browser-side JavaScript
-├── config/                 Local application configuration
-├── database/               Local database files
-├── demat/                  Demat-related page files
-├── includes/               Shared authentication, session, logging, and layout helpers
-├── portfolio/              Portfolio-related page files
-├── sql/                    SQL scripts and migrations
-├── vendor/                 Composer dependencies
-├── dashboard.php           User dashboard
-├── holdings.php            Holdings and portfolio page
-├── my_demat.php            User Demat accounts
+├── admin/                  Administrator pages (users, companies, news, reports, RSS import)
+├── assets/                 CSS and browser-side JavaScript
+├── config/                 Local database configuration (copied from the example)
+├── database/               Tracked schema and demo seed (portfolio_management.sql)
+├── includes/               Session, authentication, rate limiting, logging, and layout helpers
+├── add_demat.php           Add a Demat account (maximum 10 per user)
+├── dashboard.php           User dashboard and portfolio totals
+├── holdings.php            Holdings for one Demat account
+├── my_demat.php            Demat account list
 ├── companies.php           Company directory
 ├── ipo-news.php            IPO and news listing
 ├── login.php               Login page
-└── register.php            Registration page
+├── register.php            Registration page
+├── forgot_password.php     Password reset request
+└── reset_password.php      Set a new password from a reset link
 ```
 
 ## Database
 
-The application uses these main tables:
+The application uses these tables: `users`, `demat_accounts`, `holdings`, `companies`, `ipo_news`, `password_resets`, and `rate_limits`.
 
-- `users`
-- `demat_accounts`
-- `holdings`
-- `companies`
-- `password_resets`
-- `ipo_news`
-- `rate_limits`
+`database/portfolio_management.sql` is the tracked setup file. It creates the tables with the foreign keys and unique constraints the code relies on, plus a fake-data seed:
 
-The database stores user accounts, Demat details, holdings, company prices, IPO/news content, password-reset tokens, and login rate-limit records.
+- One admin and two demo users at `@example.com` addresses
+- Three companies with non-zero prices
+- Demat accounts and holdings for the demo users
+- Two published news entries
 
-The current working copy may contain a local development export at:
-
-```text
-database/portfolio_management.sql
-```
-
-This file is untracked and is not included in the GitHub repository. A database export or schema must be supplied separately when setting up a fresh clone. The export may also contain sample development data.
+The seed tables use `CREATE TABLE IF NOT EXISTS`, but the seed inserts use fixed IDs, so import the file once into an empty database.
 
 ## Local setup with XAMPP
 
 ### Requirements
 
-- Windows
-- XAMPP with Apache and MySQL/MariaDB
-- PHP 8.x
-- Composer
+- Windows with XAMPP (Apache and MySQL/MariaDB running)
+- PHP 8.x (the XAMPP-bundled PHP works)
 
 ### Installation
 
-1. Place the project inside the XAMPP web directory:
+1. Place the project in the XAMPP web directory:
 
    ```text
    C:\xampp\htdocs\portfolio-management-system
@@ -126,110 +105,70 @@ This file is untracked and is not included in the GitHub repository. A database 
 
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 
-3. Create a database named:
+3. Create the database and import the schema and seed. In phpMyAdmin, create a database named `portfolio_management` (collation `utf8mb4_unicode_ci`), open the **Import** tab, and import `database/portfolio_management.sql`. From the command line:
 
    ```text
-   portfolio_management
+   C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE portfolio_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   C:\xampp\mysql\bin\mysql.exe -u root portfolio_management < database\portfolio_management.sql
    ```
 
-4. Obtain a database export or schema separately and import it into the database. The GitHub clone does not include `database/portfolio_management.sql`.
-
-5. Copy the database configuration example:
+4. Copy the database configuration example to the local config file:
 
    ```text
-   config/database.example.php
+   config\database.example.php  ->  config\database.php
    ```
 
-   to:
+   The usual XAMPP defaults are host `localhost`, database `portfolio_management`, username `root`, and an empty password. `config/database.php` is a local file: do not commit your version of it with real credentials.
 
-   ```text
-   config/database.php
-   ```
-
-6. Set the local database connection values. The usual XAMPP defaults are:
-
-   ```text
-   Host:     localhost
-   Database: portfolio_management
-   Username: root
-   Password: empty
-   ```
-
-7. For password-reset email configuration, copy:
-
-   ```text
-   config/mail.example.php
-   ```
-
-   to:
-
-   ```text
-   config/mail.php
-   ```
-
-   Then enter the required SMTP settings.
-
-8. Install Composer dependencies if necessary:
-
-   ```text
-   composer install
-   ```
-
-9. Open the application:
+5. Open the application:
 
    ```text
    http://localhost/portfolio-management-system/
    ```
 
-10. Register a user account.
+### Demo accounts
 
-To test administrator features, change the user's `role` value to `admin` in the local database.
+All seed accounts use one demo-only password. Change or delete these accounts if you import the seed anywhere beyond your own machine.
 
-## Local configuration files
+| Email | Role | Password |
+| --- | --- | --- |
+| `admin@example.com` | Admin | `DemoPass1!` |
+| `user1@example.com` | User | `DemoPass1!` |
+| `user2@example.com` | User | `DemoPass1!` |
 
-These files contain local values and should not be committed:
+You can also register a new account from the registration page. New accounts start with the `user` role; an existing admin can promote them from **Admin → Manage Users**.
+
+### Password reset on localhost
+
+Request a reset from the **Forgot password?** link on the login page. The reset link expires after 1 hour and each new request invalidates earlier links for that user.
+
+There is no bundled mail transport. If you create a local `config/mail.php` that sets `$reset_from_email`, the app sends the link with PHP's `mail()` function. Without it, and only when the site is served from `localhost`, the page displays the reset link directly and labels it as local-development only. Outside localhost the link is never displayed.
+
+## Configuration files
+
+These are local files and are covered by `.gitignore`:
 
 ```text
-config/database.php
-config/mail.php
-database/portfolio_management.sql
-.env
+config/database.php   (copy config/database.example.php)
+config/mail.php       (optional; sets $reset_from_email)
 ```
 
-Example files are provided for configuration reference:
-
-```text
-config/database.example.php
-config/mail.example.php
-.env.example
-```
+The root `.htaccess` denies web access to `config/`, `logs/`, `*.sql`, and `*.log` when the app runs under Apache with `mod_rewrite` enabled, as in XAMPP.
 
 ## Development checks
 
 Run PHP syntax validation from the project root:
 
 ```text
-C:\xampp\php\php.exe -l <file>.php
-```
-
-Examples:
-
-```text
 C:\xampp\php\php.exe -l login.php
-C:\xampp\php\php.exe -l holdings.php
-C:\xampp\php\php.exe -l includes\rate_limit.php
 ```
 
-Composer dependencies can be installed with:
+The project has no automated test suite or CI workflow. Test browser workflows manually against a local database.
 
-```text
-composer install
-```
+## Limitations
 
-The project does not currently include a formal automated test suite or CI workflow. Browser workflows and database behavior should be tested manually using a local XAMPP installation.
-
-## Development status
-
-The main user, Demat, holdings, company, IPO/news, administrator, and reporting features are implemented.
-
-The project remains under development. RSS automation and some additional validation and workflow testing still need improvement. It is suitable for local demonstration and college project evaluation, but it is not production-ready.
+- Local college project scope only. It is not hardened or reviewed for public deployment.
+- No email verification, email change, or account recovery beyond password reset.
+- Company prices are entered by an administrator. There is no live market feed and no per-holding price.
+- A user can link at most 10 Demat accounts.
+- Password reset email depends on a locally configured mail transport. The localhost fallback does not work on any other host.

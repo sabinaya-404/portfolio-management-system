@@ -1,0 +1,15 @@
+# Deny direct web access to local configuration, logs, and SQL dumps.
+<FilesMatch "\.(sql|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|logs)/ - [F,L]
+</IfModule>
