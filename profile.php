@@ -2,6 +2,7 @@
 require_once "includes/auth.php";
 require_once "config/database.php";
 require_once "includes/logger.php";
+require_once "includes/password_policy.php";
 require_once "includes/rate_limit.php";
 
 $message = "";
@@ -121,20 +122,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $pw_row = $pw_stmt->get_result()->fetch_assoc();
         $pw_stmt->close();
 
+        $new_password_error = password_policy_error($new_password);
+
         if (!$pw_row || !password_verify($current_password, (string) $pw_row["password"])) {
             $message = "Current password is incorrect.";
-        } elseif (strlen($new_password) < 8) {
-            $message = "New password must be at least 8 characters long.";
-        } elseif (strlen($new_password) > 72) {
-            $message = "New password cannot exceed 72 characters.";
-        } elseif (!preg_match('/[A-Z]/', $new_password)) {
-            $message = "New password must include at least one uppercase letter.";
-        } elseif (!preg_match('/[a-z]/', $new_password)) {
-            $message = "New password must include at least one lowercase letter.";
-        } elseif (!preg_match('/\d/', $new_password)) {
-            $message = "New password must include at least one number.";
-        } elseif (!preg_match('/[^A-Za-z0-9]/', $new_password)) {
-            $message = "New password must include at least one special character.";
+        } elseif ($new_password_error !== null) {
+            $message = $new_password_error;
         } elseif ($new_password !== $confirm_password) {
             $message = "New passwords do not match.";
         } elseif (password_verify($new_password, (string) $pw_row["password"])) {

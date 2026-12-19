@@ -9,6 +9,7 @@ if (isset($_SESSION["user_id"])) {
 require_once "config/database.php";
 require_once "includes/rate_limit.php";
 require_once "includes/logger.php";
+require_once "includes/password_policy.php";
 
 $message = "";
 $message_type = "error";
@@ -51,24 +52,16 @@ if (empty($name) || empty($email) || empty($password) || empty($confirm_password
         } else {
             record_failed_attempt($ip_address, $endpoint, $window_seconds);
 
+            $password_error = password_policy_error($password);
+
             if (mb_strlen($name) > 100) {
                 $field_errors["name"] = "Full name cannot exceed 100 characters.";
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $field_errors["email"] = "Please enter a valid email address.";
             } elseif (strlen($email) > 150) {
                 $field_errors["email"] = "Email address cannot exceed 150 characters.";
-            } elseif (strlen($password) < 8) {
-                $field_errors["password"] = "Password must be at least 8 characters long.";
-            } elseif (strlen($password) > 72) {
-                $field_errors["password"] = "Password cannot exceed 72 characters.";
-            } elseif (!preg_match('/[A-Z]/', $password)) {
-                $field_errors["password"] = "Password must contain at least one uppercase letter.";
-            } elseif (!preg_match('/[a-z]/', $password)) {
-                $field_errors["password"] = "Password must contain at least one lowercase letter.";
-            } elseif (!preg_match('/\d/', $password)) {
-                $field_errors["password"] = "Password must contain at least one digit.";
-            } elseif (!preg_match('/[^A-Za-z0-9]/', $password)) {
-                $field_errors["password"] = "Password must contain at least one special character.";
+            } elseif ($password_error !== null) {
+                $field_errors["password"] = $password_error;
             } elseif ($password !== $confirm_password) {
                 $field_errors["confirm_password"] = "Passwords do not match.";
             } else {

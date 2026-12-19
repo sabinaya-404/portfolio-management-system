@@ -3,6 +3,7 @@ date_default_timezone_set("Asia/Kathmandu");
 require_once "includes/session.php";
 require_once "config/database.php";
 require_once "includes/logger.php";
+require_once "includes/password_policy.php";
 
 $message = "";
 $message_type = "";
@@ -33,23 +34,10 @@ if (empty($token)) {
             $password         = $_POST["password"] ?? "";
             $confirm_password = $_POST["confirm_password"] ?? "";
 
-            if (strlen($password) < 8) {
-                $message = "Password must be at least 8 characters long.";
-                $message_type = "error";
-            } elseif (strlen($password) > 72) {
-                $message = "Password cannot exceed 72 characters.";
-                $message_type = "error";
-            } elseif (!preg_match('/[A-Z]/', $password)) {
-                $message = "Password must contain at least one uppercase letter.";
-                $message_type = "error";
-            } elseif (!preg_match('/[a-z]/', $password)) {
-                $message = "Password must contain at least one lowercase letter.";
-                $message_type = "error";
-            } elseif (!preg_match('/\d/', $password)) {
-                $message = "Password must contain at least one digit.";
-                $message_type = "error";
-            } elseif (!preg_match('/[^A-Za-z0-9]/', $password)) {
-                $message = "Password must contain at least one special character.";
+            $password_error = password_policy_error($password);
+
+            if ($password_error !== null) {
+                $message = $password_error;
                 $message_type = "error";
             } elseif ($password !== $confirm_password) {
                 $message = "Passwords do not match.";
