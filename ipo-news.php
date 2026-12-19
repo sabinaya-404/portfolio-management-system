@@ -24,7 +24,6 @@ $entries = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 $page_title = "IPO & News";
-$page_category = "MARKET UPDATES";
 $page_heading = "IPO & News";
 $active_page = "ipo";
 require_once "includes/header.php";

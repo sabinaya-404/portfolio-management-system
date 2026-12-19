@@ -66,7 +66,6 @@ $entries = $list_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $list_stmt->close();
 
 $page_title = "Manage IPO News / Share News";
-$page_category = "ADMIN";
 $page_heading = "Manage IPO News / Share News";
 $active_page = "admin-news";
 require_once "../includes/header.php";

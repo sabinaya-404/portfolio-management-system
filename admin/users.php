@@ -85,7 +85,6 @@ $users = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 $page_title = "Manage Users";
-$page_category = "ADMIN";
 $page_heading = "Manage Users";
 $active_page = "admin-users";
 require_once "../includes/header.php";

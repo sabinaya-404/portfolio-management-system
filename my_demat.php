@@ -18,7 +18,6 @@ $flash_error   = $_SESSION['flash_error'] ?? "";
 unset($_SESSION['flash_success'], $_SESSION['flash_error']);
 
 $page_title    = "My Demat Accounts";
-$page_category = "PORTFOLIO";
 $page_heading  = "Demat Management";
 $active_page   = "demat";
 

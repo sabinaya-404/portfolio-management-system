@@ -50,7 +50,6 @@ if (($_GET["export"] ?? "") === "csv") {
 }
 
 $page_title = "Reports";
-$page_category = "ADMIN";
 $page_heading = "Portfolio Reports";
 $active_page = "admin-reports";
 require_once "../includes/header.php";

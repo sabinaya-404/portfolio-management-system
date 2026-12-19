@@ -163,7 +163,6 @@ $stats = $stats_stmt->get_result()->fetch_assoc();
 $stats_stmt->close();
 
 $page_title = "Profile & Security";
-$page_category = "ACCOUNT";
 $page_heading = "Profile & Security";
 $active_page = "profile";
 

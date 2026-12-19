@@ -81,7 +81,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $page_title    = "Add Demat Account";
-$page_category = "MY DEMAT";
 $page_heading  = "Link Demat Account";
 $active_page   = "demat";
 

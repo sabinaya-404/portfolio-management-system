@@ -49,7 +49,6 @@ $companies = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 $page_title = "Companies";
-$page_category = "MARKET";
 $page_heading = "Listed Companies";
 $active_page = "companies";
 

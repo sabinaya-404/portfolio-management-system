@@ -125,7 +125,6 @@ $companies = $list_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $list_stmt->close();
 
 $page_title = "Manage Companies";
-$page_category = "ADMIN";
 $page_heading = "Manage Companies";
 $active_page = "admin-companies";
 

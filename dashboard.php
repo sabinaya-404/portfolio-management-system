@@ -81,7 +81,6 @@ $recent_updates = $news_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $news_stmt->close();
 
 $page_title    = "Dashboard";
-$page_category = "OVERVIEW";
 $page_heading  = "Portfolio";
 $active_page   = "dashboard";
 

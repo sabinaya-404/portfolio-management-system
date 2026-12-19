@@ -253,7 +253,6 @@ $flash = $_SESSION["holdings_flash"] ?? null;
 unset($_SESSION["holdings_flash"]);
 
 $page_title = "Holdings";
-$page_category = "PORTFOLIO";
 $page_heading = $demat ? "Holdings Overview" : "Portfolio Holdings";
 $active_page = "holdings";
 

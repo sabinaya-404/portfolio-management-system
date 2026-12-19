@@ -14,7 +14,6 @@ if ($count_result) {
 }
 
 $page_title = "Admin Dashboard";
-$page_category = "ADMIN";
 $page_heading = "Admin Dashboard";
 $active_page = "admin-dashboard";
 

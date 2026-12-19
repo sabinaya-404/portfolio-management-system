@@ -68,7 +68,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $page_title    = "Edit Demat Account";
-$page_category = "MY DEMAT";
 $page_heading  = "Edit Account";
 $active_page   = "demat";
 

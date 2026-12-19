@@ -62,7 +62,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $feeds = getConfiguredRssFeeds();
 
 $page_title = "RSS Feed Importer";
-$page_category = "ADMIN";
 $page_heading = "Import RSS Feeds";
 $active_page = "admin-rss-importer";
 require_once "../includes/header.php";
