@@ -170,15 +170,6 @@ a {
   white-space: nowrap;
   width: 1px;
 }
-
-.auth-page {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  min-height: 100vh;
-  min-width: 0;
-  padding: var(--space-5);
-}
 .auth-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2504,12 +2495,6 @@ body {
   width: 5px;
 }
 
-.auth-page {
-  align-items: stretch;
-  background: var(--canvas);
-  padding: clamp(32px, 8vw, 96px) 24px;
-}
-
 .auth-card {
   align-self: center;
   border: 1px solid var(--border);
@@ -2817,11 +2802,6 @@ body {
   flex: 0 1 520px;
   max-width: min(520px, calc(100vw - 40px));
   width: auto;
-}
-
-.auth-page {
-  max-width: 100vw;
-  width: 100%;
 }
 
 .admin-action-grid .primary-button {
@@ -3457,6 +3437,14 @@ td .inline-form:first-child {
 }
 
 .auth-page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-width: 0;
+  align-items: stretch;
+  padding: clamp(32px, 8vw, 96px) 24px;
+  max-width: 100vw;
+  width: 100%;
   background: #152641;
 }
 
