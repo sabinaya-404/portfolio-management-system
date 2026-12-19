@@ -173,7 +173,17 @@ Run PHP syntax validation from the project root:
 C:\xampp\php\php.exe -l login.php
 ```
 
-The project has no automated test suite or CI workflow. Test browser workflows manually against a local database.
+A smoke test lints every PHP file, starts PHP's built-in server, and checks the public pages (with MySQL running and `config/database.php` configured). Set credentials in the environment to also check a logged-in session:
+
+```text
+C:\xampp\php\php.exe tools\smoke_test.php
+
+# PowerShell, authenticated checks
+$env:SMOKE_EMAIL="you@example.com"; $env:SMOKE_PASSWORD="your-password"
+C:\xampp\php\php.exe tools\smoke_test.php
+```
+
+There is no full automated test suite or CI workflow. Test browser workflows manually against a local database.
 
 ## Limitations
 
