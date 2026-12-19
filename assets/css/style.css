@@ -3667,3 +3667,29 @@ body {
     padding: 20px 18px;
   }
 }
+
+.holdings-empty-icon {
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: 50%;
+  color: var(--primary);
+  display: inline-flex;
+  font-size: 22px;
+  font-weight: 600;
+  height: 44px;
+  justify-content: center;
+  line-height: 1;
+  width: 44px;
+}
+
+.timeline-entry .timeline-date strong {
+  color: var(--primary);
+}
+
+.admin-action-grid > * {
+  transition: background-color 150ms ease;
+}
+
+.admin-action-grid > *:hover {
+  background: var(--surface-muted);
+}
