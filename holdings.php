@@ -358,7 +358,7 @@ require_once "includes/header.php";
                 <div class="searchable-select-control" aria-haspopup="listbox" aria-expanded="false">
                     <div class="searchable-select-placeholder">Select company</div>
                     <div class="searchable-select-input">
-                        <input type="text" role="combobox" aria-autocomplete="list" aria-controls="company_id_listbox" aria-activedescendant="" aria-expanded="false">
+                        <input type="text" role="combobox" aria-autocomplete="list" aria-controls="company_id_listbox" aria-activedescendant="" aria-expanded="false" aria-label="Search company">
                     </div>
                     <div class="searchable-select-indicator">&vdash;</div>
                 </div>
