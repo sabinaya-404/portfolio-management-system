@@ -702,9 +702,6 @@ a {
   display: flex;
   gap: 12px;
 }
-.inline-form {
-  display: inline;
-}
 .summary-card,
 .dashboard-card {
   background: var(--surface);
@@ -1038,9 +1035,6 @@ a {
 .holdings-table tbody tr:last-child th,
 .holdings-table tbody tr:last-child td {
   border-bottom: 0;
-}
-.holdings-table tbody tr:hover {
-  background: var(--surface-muted);
 }
 .numeric-cell {
   font-variant-numeric: tabular-nums;
@@ -1895,9 +1889,6 @@ a {
   margin-bottom: 32px;
   padding: 20px 22px;
 }
-.dashboard-card.open-panel .card-header {
-  padding-bottom: 14px;
-}
 .dashboard-card.open-panel .empty-state {
   background: var(--surface);
 }
@@ -2396,29 +2387,12 @@ body {
   border-top: 1px solid var(--border);
 }
 
-.holdings-table {
-  min-width: 920px;
-}
-
-.holdings-table th,
-.holdings-table td {
-  padding: 15px 12px;
-}
-
 .holdings-table thead th {
   background: var(--surface-muted);
   border-bottom: 1px solid var(--border-strong);
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-}
-
-.holdings-table tbody tr {
-  transition: background-color var(--motion-fast) ease;
-}
-
-.holdings-table tbody tr:hover {
-  background: var(--primary-soft);
 }
 
 .holdings-table tbody th {
@@ -3241,10 +3215,6 @@ td .inline-form:first-child {
 
 .holdings-table {
   min-width: 0;
-}
-
-.holdings-table-card .holdings-table {
-  min-width: 880px;
 }
 
 .holdings-table th,
