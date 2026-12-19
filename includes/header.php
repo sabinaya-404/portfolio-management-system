@@ -9,6 +9,9 @@ $asset_path = $asset_path ?? 'assets/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f3f5f8">
     <title><?= htmlspecialchars($page_title) ?> | Portfolio Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= htmlspecialchars($asset_path) ?>css/style.css?v=<?= (int) @filemtime(ROOT_PATH . 'assets/css/style.css') ?>">
 
     <script>
