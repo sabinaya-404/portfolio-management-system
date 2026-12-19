@@ -501,14 +501,6 @@ a {
   margin-top: 16px;
   padding-top: 12px;
 }
-.nav-title {
-  color: var(--shell-sidebar-muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 6px 12px;
-  text-transform: uppercase;
-}
 .nav-link {
   align-items: center;
   border-radius: var(--radius-sm);
@@ -986,15 +978,6 @@ a {
   margin: 0 auto 16px;
   max-width: 52ch;
 }
-.holdings-table-wrap {
-  overflow-x: auto;
-}
-.holdings-table {
-  border-collapse: collapse;
-  min-width: 700px;
-  text-align: left;
-  width: 100%;
-}
 .holdings-table th,
 .holdings-table td {
   border-bottom: 1px solid var(--border);
@@ -1029,12 +1012,6 @@ a {
 }
 .holdings-toolbar > div {
   min-width: 0;
-}
-
-.holdings-title {
-  font-size: 20px;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
 }
 .holdings-subtitle {
   color: var(--text-muted);
@@ -1535,14 +1512,6 @@ a {
   white-space: nowrap;
 }
 
-.allocation-track {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-  height: 10px;
-  overflow: hidden;
-}
-
 .allocation-track span {
   background: var(--color-primary);
   display: block;
@@ -1641,11 +1610,6 @@ a {
 .update-row strong {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.action-panel {
-  background: var(--color-surface);
-  color: var(--color-text);
 }
 
 .action-panel h3 {
@@ -1872,11 +1836,6 @@ a {
 .dashboard-card.open-panel .empty-state {
   background: var(--surface);
 }
-.metric-strip {
-  gap: 0;
-  grid-template-columns: repeat(4, 1fr);
-  margin-bottom: 32px;
-}
 .metric-strip .summary-card {
   border-radius: 0;
   min-height: 116px;
@@ -1933,9 +1892,6 @@ a {
   border-left: 1px solid var(--border);
   justify-content: center;
   text-align: right;
-}
-.allocation-track {
-  border-radius: 0;
 }
 .admin-action-grid {
   border-top: 1px solid var(--border);
@@ -2073,10 +2029,6 @@ body {
   padding: 22px 14px;
 }
 
-.nav-title {
-  letter-spacing: 0.14em;
-}
-
 .nav-link {
   border-left: 2px solid transparent;
   border-radius: 0;
@@ -2167,6 +2119,8 @@ body {
 }
 
 .metric-strip {
+  gap: 0;
+  grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--border);
   border-top: 1px solid var(--border);
   margin-bottom: 40px;
@@ -2259,6 +2213,10 @@ body {
 }
 
 .allocation-track {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  border-radius: 0;
   height: 6px;
 }
 
@@ -2281,6 +2239,8 @@ body {
 }
 
 .action-panel {
+  background: var(--color-surface);
+  color: var(--color-text);
   align-self: start;
   border-left: 2px solid var(--primary) !important;
   padding-left: 24px !important;
@@ -2306,12 +2266,6 @@ body {
   border-bottom: 1px solid var(--border);
   margin-bottom: 30px;
   padding-bottom: 22px;
-}
-
-.holdings-title {
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 500;
-  letter-spacing: -0.06em;
 }
 
 .holdings-account-card {
@@ -2361,10 +2315,6 @@ body {
   border-radius: 0;
   margin: 0 22px 24px;
   padding: 16px;
-}
-
-.holdings-table-wrap {
-  border-top: 1px solid var(--border);
 }
 
 .holdings-table thead th {
@@ -2750,6 +2700,9 @@ body {
 }
 
 .holdings-title {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  font-weight: 500;
   font-size: clamp(22px, 2.5vw, 30px);
   letter-spacing: -0.04em;
 }
@@ -3082,6 +3035,8 @@ body {
 }
 
 .holdings-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -3131,6 +3086,11 @@ textarea {
 }
 
 .nav-title {
+  color: var(--shell-sidebar-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   margin: 24px 12px 8px;
   padding: 0;
 }
@@ -3169,6 +3129,9 @@ td .inline-form:first-child {
 }
 
 .holdings-table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
   min-width: 0;
 }
 
