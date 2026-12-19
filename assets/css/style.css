@@ -170,10 +170,6 @@ a {
   white-space: nowrap;
   width: 1px;
 }
-.auth-logo {
-  margin-bottom: var(--space-5);
-  text-align: left;
-}
 .auth-logo .brand-icon {
   height: 42px;
   font-size: 20px;
@@ -190,15 +186,6 @@ a {
   color: var(--text-muted);
   font-size: 13px;
   margin-top: 4px;
-}
-.auth-footer {
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-top: var(--space-5);
-  overflow-wrap: anywhere;
-  padding-top: var(--space-4);
-  text-align: left;
 }
 .auth-footer a {
   font-weight: 600;
@@ -1388,13 +1375,6 @@ a {
   overflow-wrap: anywhere;
 }
 
-.account-register-boid {
-  color: var(--color-text-muted);
-  grid-column: 2;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .dashboard-lower-grid {
   display: grid;
   gap: 20px;
@@ -2102,6 +2082,10 @@ body {
 }
 
 .account-register-boid {
+  color: var(--color-text-muted);
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 11px;
 }
 
@@ -2328,6 +2312,7 @@ body {
 }
 
 .auth-logo {
+  text-align: left;
   margin-bottom: 34px;
 }
 
@@ -2362,6 +2347,12 @@ body {
 }
 
 .auth-footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding-top: var(--space-4);
+  text-align: left;
   margin-top: 28px;
 }
 
