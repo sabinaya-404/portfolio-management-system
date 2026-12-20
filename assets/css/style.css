@@ -3399,3 +3399,117 @@ select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
   border-color: var(--danger);
 }
+
+/* Responsive restore: media declarations that still win over later base
+   rules for selectors that had several base blocks before consolidation. */
+
+@media (max-width: 900px) {
+  .mobile-nav-toggle { display: inline-flex; }
+  .sidebar { height: auto; position: fixed; transform: translateX(-100%); transition: transform 0.15s ease; width: min(300px, 88vw); }
+  .dashboard-main { margin-left: 0; width: 100%; }
+  .dashboard-main { min-width: 0; }
+  .dashboard-card { min-width: 0; }
+  .summary-card { min-width: 0; }
+  .header-actions { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-main { padding: 20px 16px 36px; }
+  .dashboard-header { flex-direction: column; gap: 14px; }
+  .dashboard-header h1 { overflow-wrap: anywhere; }
+  .header-actions { align-self: stretch; flex-wrap: wrap; justify-content: flex-start; width: 100%; }
+  .holdings-summary-grid { grid-template-columns: 1fr; }
+  .metric-strip .summary-card { border-top: 0; }
+  .dashboard-card { padding: 16px; }
+  .holdings-add-form { grid-template-columns: 1fr; }
+  .filter-bar label { grid-column: 1; grid-row: auto; }
+  .holdings-toolbar { flex-direction: column; gap: 14px; }
+  .holdings-account-card { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .holdings-account-details { gap: 12px; grid-template-columns: 1fr; min-width: 0; width: 100%; }
+}
+
+@media (max-width: 390px) {
+  .dashboard-main { padding-left: 12px; padding-right: 12px; }
+  .theme-toggle-btn { min-height: 40px; }
+  .mobile-nav-toggle { min-height: 40px; }
+}
+
+@media (max-width: 900px) {
+  .dashboard-main { margin-left: 0; width: 100%; }
+  .dashboard-columns-featured { grid-template-columns: 1fr; }
+  .dashboard-lower-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-main { padding: 20px 16px 36px; }
+  .update-row { grid-template-columns: 54px 1fr; }
+  .update-row time { grid-column: 2; }
+}
+
+@media (max-width: 900px) {
+  .metric-strip { grid-template-columns: repeat(2, 1fr); }
+  .accounts-grid.account-register-grid .demat-card-tile { grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) minmax(
+        170px,
+        1fr
+      ) auto; }
+}
+
+@media (max-width: 640px) {
+  .metric-strip { grid-template-columns: 1fr; }
+  .metric-strip .summary-card { border-top: 0; }
+  .portfolio-masthead.portfolio-masthead-open .masthead-index { align-items: flex-start; border-left: 0; border-top: 1px solid var(--border); flex-direction: row; gap: 12px; justify-content: flex-start; padding-top: 16px; text-align: left; }
+  .accounts-grid.account-register-grid .demat-card-tile { align-items: stretch; display: flex; flex-direction: column; gap: 14px; }
+  .accounts-grid.account-register-grid .demat-tile-footer { padding-top: 0; }
+  .admin-action-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .dashboard-header { margin-bottom: 30px; }
+  .portfolio-masthead.portfolio-masthead-open { gap: 18px; }
+  .holdings-account-details { border-left: 0; padding-left: 0; }
+  .editorial-panel .timeline-entry h3 { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  body { background: var(--canvas); }
+  .dashboard-header { align-items: flex-start; margin-bottom: 28px; }
+  .portfolio-masthead.portfolio-masthead-open { margin-bottom: 28px; padding-bottom: 24px; }
+  .portfolio-masthead.portfolio-masthead-open .portfolio-value-block { min-height: 0; }
+  .metric-strip { margin-bottom: 28px; }
+  .metric-strip .summary-card { border-left: 0; border-top: 1px solid var(--border); min-height: 104px; }
+  .dashboard-card.open-panel { padding: 20px 0; }
+  .holdings-add-form { margin-left: 0; margin-right: 0; }
+  .editorial-panel .editorial-timeline { padding-inline: 0; }
+  .auth-page { padding: 28px 20px; }
+  .auth-card { padding-top: 22px; }
+  .admin-action-grid { margin-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:hover { transform: none; transition: none; }
+  .primary-button:hover { transform: none; transition: none; }
+  .btn-primary:hover { transform: none; transition: none; }
+  .btn-secondary:hover { transform: none; transition: none; }
+  .primary-button:active { transition: none; }
+  .btn-primary:active { transition: none; }
+  .btn-secondary:active { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-header h1 { font-size: 22px; }
+  .auth-logo h1 { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .pfl-avatar { height: 72px; width: 72px; }
+}
+
+@media (max-width: 640px) {
+  .action-link { min-height: 44px; padding: 10px 12px; }
+  .action-link-danger { min-height: 44px; padding: 10px 12px; }
+  .portfolio-masthead.portfolio-masthead-open .masthead-index { align-items: baseline; border-left: 0; flex-direction: row; gap: 12px; justify-content: flex-start; min-height: 0; padding: 0; text-align: left; }
+  .metric-strip .summary-card { min-height: 0; padding: 16px; }
+  .portfolio-masthead.portfolio-masthead-open { padding: 20px 18px; }
+  select { font-size: 16px; }
+  textarea { font-size: 16px; }
+}
