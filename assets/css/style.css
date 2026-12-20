@@ -2933,7 +2933,7 @@ body {
   padding: 12px 14px;
 }
 
-input,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
 select {
   border-radius: var(--radius-md);
   min-height: 44px;
@@ -3630,4 +3630,47 @@ textarea[aria-invalid="true"] {
   .portfolio-masthead.portfolio-masthead-open { padding: 20px 18px; }
   select { font-size: 16px; }
   textarea { font-size: 16px; }
+}
+
+/* Consistent fields outside .form-group wrappers (admin forms), quiet panels */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+select,
+textarea {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-light);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.admin-section .admin-form,
+.admin-section .filter-bar {
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.import-results-panel {
+  border: 1px solid var(--border) !important;
+  border-left: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.admin-section .holdings-table-wrap {
+  border-top: 1px solid var(--border-strong);
+}
+
+.sidebar-nav {
+  scrollbar-color: var(--shell-sidebar-border) transparent;
+  scrollbar-width: thin;
 }
