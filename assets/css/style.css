@@ -2922,6 +2922,17 @@ body {
   color: #ffffff;
 }
 
+[data-theme="dark"] .admin-action-grid .primary-button {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.admin-action-grid .primary-button {
+  min-height: 56px;
+  padding: 12px 14px;
+}
+
 input,
 select {
   border-radius: var(--radius-md);
