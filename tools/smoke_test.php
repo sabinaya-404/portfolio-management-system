@@ -97,7 +97,8 @@ if ($port === null) {
 }
 
 $log = sys_get_temp_dir() . DIRECTORY_SEPARATOR . "pms-smoke-server.log";
-$cmd = escapeshellarg($php) . " -S 127.0.0.1:{$port} -t " . escapeshellarg($root);
+// Array form runs php.exe directly (no shell), so proc_terminate stops the server.
+$cmd = [$php, "-S", "127.0.0.1:{$port}", "-t", $root];
 $proc = proc_open($cmd, [1 => ["file", $log, "a"], 2 => ["file", $log, "a"]], $pipes);
 if (!is_resource($proc)) {
     fwrite(STDERR, "Could not start the test server.\n");
