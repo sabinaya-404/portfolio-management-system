@@ -144,19 +144,26 @@ require_once "includes/header.php";
             </div>
         <?php else: ?>
             <div class="allocation-list">
-                <?php foreach ($allocation_rows as $allocation_row): ?>
+                <?php foreach ($allocation_rows as $allocation_index => $allocation_row): ?>
                     <?php $allocation_percent = $portfolio_value > 0 ? ((float) $allocation_row["market_value"] / $portfolio_value) * 100 : 0; ?>
-                    <div class="allocation-row">
+                    <div class="allocation-row<?= $allocation_index === 0 ? " is-lead" : "" ?>">
                         <div class="allocation-label">
                             <strong><?= htmlspecialchars($allocation_row["symbol"]) ?></strong>
                             <span><?= htmlspecialchars($allocation_row["company_name"]) ?></span>
                         </div>
-                        <div class="allocation-track" aria-label="<?= htmlspecialchars($allocation_row["company_name"]) ?> represents <?= number_format($allocation_percent, 1) ?> percent of portfolio">
+                        <div class="allocation-track" aria-hidden="true">
                             <span style="width: <?= min(100, max(0, $allocation_percent)) ?>%;"></span>
                         </div>
+                        <span class="allocation-value">Rs. <?= number_format((float) $allocation_row["market_value"], 2) ?></span>
                         <strong class="allocation-percent"><?= number_format($allocation_percent, 1) ?>%</strong>
                     </div>
                 <?php endforeach; ?>
+                <div class="allocation-row allocation-axis-row" aria-hidden="true">
+                    <span></span>
+                    <div class="allocation-axis"><span>0</span><span>50%</span><span>100%</span></div>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         <?php endif; ?>
     </div>
