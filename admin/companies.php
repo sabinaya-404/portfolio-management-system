@@ -6,8 +6,7 @@ $message_type = "error";
 $editing_company = null;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $csrf_token = (string) ($_POST["csrf_token"] ?? "");
-    if (!hash_equals((string) $_SESSION["csrf_token"], $csrf_token)) {
+    if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired. Refresh the page and try again.";
     } else {
         $action = (string) ($_POST["action"] ?? "");

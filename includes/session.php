@@ -28,11 +28,21 @@ if (empty($_SESSION["csrf_token"])) {
 }
 
 if (!function_exists("verify_csrf_token")) {
-    function verify_csrf_token(?string $token): bool
+    function verify_csrf_token(mixed $token): bool
     {
-        return !empty($token)
+        return is_string($token)
+            && $token !== ""
             && !empty($_SESSION["csrf_token"])
-            && hash_equals((string) $_SESSION["csrf_token"], (string) $token);
+            && hash_equals((string) $_SESSION["csrf_token"], $token);
+    }
+}
+
+if (!function_exists("request_string")) {
+    /** Scalar-safe request field read: returns "" for missing/array values. */
+    function request_string(array $source, string $key): string
+    {
+        $value = $source[$key] ?? "";
+        return is_scalar($value) ? (string) $value : "";
     }
 }
 

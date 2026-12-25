@@ -29,9 +29,8 @@ function holdings_redirect(int $demat_id, string $message, bool $success): void
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $action = $_POST["action"] ?? "";
     $posted_demat_id = filter_var($_POST["demat_id"] ?? 0, FILTER_VALIDATE_INT);
-    $csrf_token = $_POST["csrf_token"] ?? "";
 
-    if (!hash_equals($_SESSION["csrf_token"], $csrf_token)) {
+    if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired. Refresh the page and try again.";
         if ($is_ajax) {
             holdings_response(false, $message, [], 419);

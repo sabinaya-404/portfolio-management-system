@@ -31,10 +31,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!verify_csrf_token($_POST["csrf_token"] ?? null)) {
         $message = "Your session expired or the request was invalid. Please try again.";
     } else {
-        $name             = trim($_POST["name"] ?? "");
-        $email            = strtolower(trim($_POST["email"] ?? ""));
-        $password         = $_POST["password"] ?? "";
-        $confirm_password = $_POST["confirm_password"] ?? "";
+        $name             = trim(request_string($_POST, "name"));
+        $email            = strtolower(trim(request_string($_POST, "email")));
+        $password         = request_string($_POST, "password");
+        $confirm_password = request_string($_POST, "confirm_password");
 
 if (empty($name) || empty($email) || empty($password) || empty($confirm_password)) {
             if ($name === "") {
