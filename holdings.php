@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         holdings_redirect(0, $message, false);
     }
 
-    $quantity = filter_var($_POST["quantity"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+    $quantity = filter_var($_POST["quantity"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 4294967295]]);
     if (in_array($action, ["add", "edit"], true) && ($quantity === false || $quantity === null)) {
         $message = "Quantity must be a whole number greater than zero.";
         if ($is_ajax) {
@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         holdings_redirect((int) $posted_demat_id, $message, false);
     }
 
-    $purchase_price = filter_var($_POST["purchase_price"] ?? null, FILTER_VALIDATE_FLOAT, ["options" => ["min_range" => 0.01]]);
+    $purchase_price = filter_var($_POST["purchase_price"] ?? null, FILTER_VALIDATE_FLOAT, ["options" => ["min_range" => 0.01, "max_range" => 99999999.99]]);
     if (in_array($action, ["add", "edit"], true) && ($purchase_price === false || $purchase_price === null)) {
         $message = "Purchase price must be a number greater than zero.";
         if ($is_ajax) {

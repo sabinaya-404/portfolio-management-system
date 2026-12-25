@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $symbol === "" || !preg_match("/^[A-Z0-9.-]{1,20}$/", $symbol)
                 || $company_name === "" || strlen($company_name) > 150
                 || $sector === "" || strlen($sector) > 100
-                || $price === false || $price < 0
+                || $price === false || $price < 0 || $price > 99999999.99
             ) {
                 $message = "Enter a valid symbol, company name, sector, and non-negative price.";
             } elseif ($action === "add") {
