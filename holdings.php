@@ -126,6 +126,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
             holdings_redirect((int) $posted_demat_id, $message, false);
         }
+        $exist_stmt = $conn->prepare("SELECT id FROM holdings WHERE id = ? AND demat_id = ? LIMIT 1");
+        $exist_stmt->bind_param("ii", $holding_id, $posted_demat_id);
+        $exist_stmt->execute();
+        $holding_exists = (bool) $exist_stmt->get_result()->fetch_assoc();
+        $exist_stmt->close();
+
+        if (!$holding_exists) {
+            $message = "Holding not found.";
+            if ($is_ajax) {
+                holdings_response(false, $message, [], 404);
+            }
+            holdings_redirect((int) $posted_demat_id, $message, false);
+        }
+
         $mutation = $conn->prepare("UPDATE holdings SET quantity = ?, purchase_price = ? WHERE id = ? AND demat_id = ?");
         $mutation->bind_param("iidi", $quantity, $purchase_price, $holding_id, $posted_demat_id);
         if (!$mutation->execute()) {
@@ -133,14 +147,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $message = "Unable to update holding.";
             if ($is_ajax) {
                 holdings_response(false, $message, [], 500);
-            }
-            holdings_redirect((int) $posted_demat_id, $message, false);
-        }
-        if ($mutation->affected_rows < 1) {
-            $mutation->close();
-            $message = "Holding not found or unchanged.";
-            if ($is_ajax) {
-                holdings_response(false, $message, [], 404);
             }
             holdings_redirect((int) $posted_demat_id, $message, false);
         }
