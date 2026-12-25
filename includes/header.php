@@ -68,7 +68,7 @@ $asset_path = $asset_path ?? 'assets/';
                         <?php if (!empty($current_user["avatar"])): ?>
                             <img src="<?= htmlspecialchars($base_path ?? '', ENT_QUOTES, 'UTF-8') ?>avatar.php?u=<?= (int) $current_user["id"] ?>" alt="">
                         <?php else: ?>
-                            <?= strtoupper(substr($current_user_name, 0, 1)) ?>
+                            <?= htmlspecialchars(mb_strtoupper(mb_substr($current_user_name, 0, 1, "UTF-8"), "UTF-8"), ENT_QUOTES, "UTF-8") ?>
                         <?php endif; ?>
                     </div>
                     <div class="user-info">

@@ -188,7 +188,7 @@ require_once "includes/header.php";
                 <?php if (!empty($user_record["avatar"])): ?>
                     <img src="avatar.php?u=<?= (int) $user_record["id"] ?>" alt="<?= htmlspecialchars((string) ($user_record["name"] ?? $current_user_name), ENT_QUOTES, "UTF-8") ?>">
                 <?php else: ?>
-                    <span class="pfl-avatar-letter"><?= htmlspecialchars(strtoupper(substr((string) ($user_record["name"] ?? $current_user_name), 0, 1)), ENT_QUOTES, "UTF-8") ?></span>
+                    <span class="pfl-avatar-letter"><?= htmlspecialchars(mb_strtoupper(mb_substr((string) ($user_record["name"] ?? $current_user_name), 0, 1, "UTF-8"), "UTF-8"), ENT_QUOTES, "UTF-8") ?></span>
                 <?php endif; ?>
                 <span class="pfl-avatar-edit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
             </label>
