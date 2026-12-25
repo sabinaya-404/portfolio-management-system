@@ -123,9 +123,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $pw_stmt->close();
 
         $new_password_error = password_policy_error($new_password);
+        $pw_rate_key = "user:" . $current_user_id;
 
-        if (!$pw_row || !password_verify($current_password, (string) $pw_row["password"])) {
+        if (is_rate_limited($pw_rate_key, "change_password", 5, 3600, 3600)) {
+            $message = "Too many incorrect password attempts. Please try again later.";
+        } elseif (!$pw_row || !password_verify($current_password, (string) $pw_row["password"])) {
             $message = "Current password is incorrect.";
+            record_failed_attempt($pw_rate_key, "change_password", 3600, 5, 3600);
         } elseif ($new_password_error !== null) {
             $message = $new_password_error;
         } elseif ($new_password !== $confirm_password) {
@@ -139,6 +143,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($pw_update->execute()) {
                 session_regenerate_id(true);
                 $_SESSION["password_fingerprint"] = password_fingerprint($hashed);
+                clear_rate_limit($pw_rate_key, "change_password");
                 $message = "Password updated successfully.";
                 $message_type = "success";
                 log_info("User {$current_user_id} changed their password.", "profile");
