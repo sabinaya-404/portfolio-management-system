@@ -10,7 +10,9 @@
  *   php tools/smoke_test.php
  *   $env:SMOKE_EMAIL="you@example.com"; $env:SMOKE_PASSWORD="..."; php tools/smoke_test.php
  *
- * The script never writes to the database; it only performs a normal login.
+ * The public-page checks only read data. With SMOKE_EMAIL and SMOKE_PASSWORD
+ * set, the login check updates that user's last_login_at and touches
+ * rate_limits, so run it against a local development database.
  */
 
 $root = dirname(__DIR__);

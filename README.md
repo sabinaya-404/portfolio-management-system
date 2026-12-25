@@ -61,21 +61,30 @@ This is a college project for local development and demonstration. It is not pro
 ```text
 /
 ├── admin/                  Administrator pages (users, companies, news, reports, RSS import)
-├── assets/                 CSS and browser-side JavaScript
+├── assets/                 CSS, browser-side JavaScript, images, and avatar uploads
 ├── config/                 Local database configuration (copied from the example)
 ├── database/               Tracked schema and demo seed (portfolio_management.sql)
-├── includes/               Session, authentication, rate limiting, logging, and layout helpers
+├── demat/                  Redirect stubs for old Demat URLs
+├── docs/                   Project documents
+├── includes/               Auth, session, rate limiting, logging, RSS import, and layout partials
+├── portfolio/              Redirect stubs for old holdings URLs
+├── tools/                  Smoke test script
 ├── add_demat.php           Add a Demat account (maximum 10 per user)
-├── dashboard.php           User dashboard and portfolio totals
-├── holdings.php            Holdings for one Demat account
-├── my_demat.php            Demat account list
+├── avatar.php              Serve uploaded profile photos
 ├── companies.php           Company directory
+├── dashboard.php           User dashboard and portfolio totals
+├── delete_demat.php        Delete a Demat account
+├── edit_demat.php          Edit a Demat account
+├── export_holdings.php     CSV export of holdings
+├── forgot_password.php     Password reset request
+├── holdings.php            Holdings for one Demat account
+├── index.php               Public landing page
 ├── ipo-news.php            IPO and news listing
 ├── login.php               Login page
-├── register.php            Registration page
-├── forgot_password.php     Password reset request
+├── logout.php              Log out and end the session
+├── my_demat.php            Demat account list
 ├── profile.php             Profile, password change, and avatar upload
-├── export_holdings.php     CSV export of holdings
+├── register.php            Registration page
 └── reset_password.php      Set a new password from a reset link
 ```
 
