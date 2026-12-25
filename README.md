@@ -159,7 +159,7 @@ There is no bundled mail transport. If you create a local `config/mail.php` that
 These are local files and are covered by `.gitignore`:
 
 ```text
-config/database.php   (copy config/database.example.php)
+config/database.php   (copy config/database.example.php; $base_url builds reset links)
 config/mail.php       (optional; sets $reset_from_email)
 ```
 

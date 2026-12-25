@@ -66,7 +66,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $message === "") {
                 $stmt->close();
                 $conn->commit();
 
-                $reset_link = "http://" . ($_SERVER["HTTP_HOST"] ?? "localhost") . "/portfolio-management-system/reset_password.php?token=" . urlencode($token);
+                $reset_base = rtrim($base_url ?? "http://localhost/portfolio-management-system", "/");
+                $reset_link = $reset_base . "/reset_password.php?token=" . urlencode($token);
 
                 // Send by email only when a mail transport is configured
                 // locally (config/mail.php sets $reset_from_email).
