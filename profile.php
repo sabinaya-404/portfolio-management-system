@@ -138,6 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $pw_update->bind_param("si", $hashed, $current_user_id);
             if ($pw_update->execute()) {
                 session_regenerate_id(true);
+                $_SESSION["password_fingerprint"] = password_fingerprint($hashed);
                 $message = "Password updated successfully.";
                 $message_type = "success";
                 log_info("User {$current_user_id} changed their password.", "profile");

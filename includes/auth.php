@@ -38,7 +38,7 @@ $user_stmt = null;
 
 try {
     $user_stmt = $conn->prepare(
-        "SELECT id, name, role, account_status, avatar FROM users WHERE id = ? LIMIT 1"
+        "SELECT id, name, password, role, account_status, avatar FROM users WHERE id = ? LIMIT 1"
     );
 
     if (!$user_stmt) {
@@ -60,9 +60,19 @@ try {
     $invalidate_session();
 }
 
-if (!$current_user || $current_user["account_status"] !== "active") {
+$session_fingerprint = (string) ($_SESSION["password_fingerprint"] ?? "");
+$expected_fingerprint = $current_user
+    ? password_fingerprint((string) $current_user["password"])
+    : "";
+
+if (!$current_user
+    || $session_fingerprint === ""
+    || !hash_equals($expected_fingerprint, $session_fingerprint)
+    || $current_user["account_status"] !== "active") {
     $invalidate_session();
 }
+
+unset($current_user["password"]);
 
 $current_user_id = (int) $current_user["id"];
 $current_user_name = $current_user["name"];

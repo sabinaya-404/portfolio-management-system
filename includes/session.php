@@ -36,6 +36,13 @@ if (!function_exists("verify_csrf_token")) {
     }
 }
 
+if (!function_exists("password_fingerprint")) {
+    function password_fingerprint(string $passwordHash): string
+    {
+        return hash("sha256", $passwordHash);
+    }
+}
+
 if (!function_exists("csv_safe_cell")) {
     function csv_safe_cell(mixed $value): string
     {
