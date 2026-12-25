@@ -124,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
           } else {
             menu.setAttribute("aria-hidden", "true");
             control.classList.remove("is-open");
+            input.setAttribute("aria-activedescendant", "");
           }
         }
 
@@ -194,6 +195,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
           if (option) {
             option.classList.add("is-highlighted");
+            if (option.id) {
+              input.setAttribute("aria-activedescendant", option.id);
+            }
 
             const menuHeight = menu.clientHeight;
             const optionRect = option.getBoundingClientRect();
@@ -205,6 +209,8 @@ document.addEventListener("DOMContentLoaded", function () {
               menu.scrollTop =
                 optionRect.bottom - menuRect.bottom + menu.scrollTop;
             }
+          } else {
+            input.setAttribute("aria-activedescendant", "");
           }
         }
 

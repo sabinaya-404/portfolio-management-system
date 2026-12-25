@@ -368,10 +368,11 @@ require_once "includes/header.php";
                 </div>
                 <div class="searchable-select-menu" id="company_id_listbox" role="listbox" aria-hidden="true">
                     <?php foreach ($companies as $company): ?>
-                        <div class="searchable-select-option" data-value="<?= (int) $company["id"] ?>" role="option">
+                        <div class="searchable-select-option" id="company-option-<?= (int) $company["id"] ?>" data-value="<?= (int) $company["id"] ?>" role="option">
                             <?= htmlspecialchars($company["symbol"] . " — " . $company["company_name"]) ?>
                         </div>
                     <?php endforeach; ?>
+                    <div class="searchable-select-empty" style="display: none;">No matching companies</div>
                 </div>
             </div>
             <label for="add_quantity">Quantity</label>
