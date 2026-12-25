@@ -18,6 +18,8 @@ $lockout_seconds = 1200;
 
 $message = "";
 $field_errors = [];
+// Verified against when the email is unknown so responses take similar time.
+$dummy_password_hash = '$2y$10$6XbPFoT.niWmPI/BVrtpNOYVM7Om/xuips2TOU7pPhkDoG25EAMI2';
 $rate_limited = is_rate_limited($ip_address, $endpoint, $max_attempts, $window_seconds, $lockout_seconds);
 if ($rate_limited) {
     http_response_code(429);
@@ -88,6 +90,7 @@ if (!$rate_limited && $_SERVER["REQUEST_METHOD"] === "POST") {
                 }
             }
         } else {
+            password_verify($password, $dummy_password_hash);
             $failed_attempts = record_failed_attempt($ip_address, $endpoint, $window_seconds, $max_attempts, $lockout_seconds);
         }
 
