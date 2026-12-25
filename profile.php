@@ -78,12 +78,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif ($action === "remove_avatar") {
         if (!empty($user_record["avatar"])) {
             $old_avatar = __DIR__ . "/assets/uploads/avatars/" . basename((string) $user_record["avatar"]);
-            if (is_file($old_avatar)) {
-                unlink($old_avatar);
-            }
             $remove_stmt = $conn->prepare("UPDATE users SET avatar = NULL WHERE id = ?");
             $remove_stmt->bind_param("i", $current_user_id);
             if ($remove_stmt->execute()) {
+                if (is_file($old_avatar)) {
+                    unlink($old_avatar);
+                }
                 $user_record["avatar"] = null;
                 $current_user["avatar"] = null;
                 $message = "Profile photo removed.";
