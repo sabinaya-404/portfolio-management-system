@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS `ipo_news` (
   `status` enum('published','unpublished') NOT NULL DEFAULT 'unpublished',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_ipo_news_source` (`source_url`),
   KEY `fk_ipo_news_user` (`created_by`),
   KEY `idx_ipo_news_date` (`publication_date`),
   KEY `idx_ipo_news_status` (`status`),

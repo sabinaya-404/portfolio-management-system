@@ -246,6 +246,9 @@ function importRssFeed(mysqli $conn, string $feedUrl, int $adminUserId) {
 
                 if ($insertStmt->execute()) {
                     $results['imported']++;
+                } elseif ($insertStmt->errno === 1062) {
+                    // Lost a race with a concurrent import; the row already exists.
+                    $results['skipped']++;
                 } else {
                     error_log("Database error inserting RSS item: " . $insertStmt->error);
                     $results['errors'][] = "Database error processing item.";

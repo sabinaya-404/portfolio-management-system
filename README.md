@@ -96,7 +96,7 @@ The application uses these tables: `users`, `demat_accounts`, `holdings`, `compa
 - Demat accounts and holdings for the demo users
 - Two published news entries
 
-The seed tables use `CREATE TABLE IF NOT EXISTS`, but the seed inserts use fixed IDs, so import the file once into an empty database.
+The seed tables use `CREATE TABLE IF NOT EXISTS`, but the seed inserts use fixed IDs, so import the file once into an empty database. For an existing database created before the `unique_ipo_news_source` index existed, remove duplicate `source_url` values first (keeping one row per URL), then run `ALTER TABLE ipo_news ADD UNIQUE KEY unique_ipo_news_source (source_url);`
 
 ## Local setup with XAMPP
 
