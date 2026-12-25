@@ -79,17 +79,35 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-$query = "SELECT id, name, email, role, account_status, last_login_at, created_at FROM users";
+$where = "";
 $params = [];
 if ($search !== "") {
-    $query .= " WHERE name LIKE ? OR email LIKE ?";
+    $where = " WHERE name LIKE ? OR email LIKE ?";
     $term = "%" . $search . "%";
     $params = [$term, $term];
 }
-$query .= " ORDER BY created_at DESC, id DESC";
+
+$count_stmt = $conn->prepare("SELECT COUNT(*) AS total FROM users" . $where);
+if ($params) {
+    $count_stmt->bind_param("ss", $params[0], $params[1]);
+}
+$count_stmt->execute();
+$total_users = (int) $count_stmt->get_result()->fetch_assoc()["total"];
+$count_stmt->close();
+
+$per_page = 25;
+$total_pages = max(1, (int) ceil($total_users / $per_page));
+$page = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]) ?: 1;
+$page = min($page, $total_pages);
+$offset = ($page - 1) * $per_page;
+
+$query = "SELECT id, name, email, role, account_status, last_login_at, created_at FROM users"
+    . $where . " ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?";
 $stmt = $conn->prepare($query);
 if ($params) {
-    $stmt->bind_param("ss", $params[0], $params[1]);
+    $stmt->bind_param("ssii", $params[0], $params[1], $per_page, $offset);
+} else {
+    $stmt->bind_param("ii", $per_page, $offset);
 }
 $stmt->execute();
 $users = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -111,5 +129,16 @@ require_once "../includes/header.php";
         <?php endif; ?>
     </td></tr><?php endforeach; ?>
     </tbody></table></div><?php endif; ?>
+    <?php if ($total_pages > 1): ?>
+        <nav class="pagination" aria-label="Users pages">
+            <?php if ($page > 1): ?>
+                <a class="action-link" href="users.php?<?= htmlspecialchars(http_build_query(["search" => $search, "page" => $page - 1]), ENT_QUOTES, "UTF-8") ?>">Previous</a>
+            <?php endif; ?>
+            <span class="muted-cell">Page <?= $page ?> of <?= $total_pages ?></span>
+            <?php if ($page < $total_pages): ?>
+                <a class="action-link" href="users.php?<?= htmlspecialchars(http_build_query(["search" => $search, "page" => $page + 1]), ENT_QUOTES, "UTF-8") ?>">Next</a>
+            <?php endif; ?>
+        </nav>
+    <?php endif; ?>
 </section>
 <?php require_once "../includes/footer.php"; ?>

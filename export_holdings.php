@@ -41,8 +41,7 @@ if ($demat_id > 0) {
 }
 
 $stmt->execute();
-$rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-$stmt->close();
+$rows = $stmt->get_result();
 
 $filename = "portfolio-holdings-" . date("Y-m-d") . ".csv";
 header("Content-Type: text/csv; charset=utf-8");
@@ -66,7 +65,7 @@ fputcsv($out, [
     "Return (%)",
 ]);
 
-foreach ($rows as $row) {
+while ($row = $rows->fetch_assoc()) {
     $qty = (int) $row["quantity"];
     $purchase = (float) ($row["purchase_price"] ?? 0);
     $current = (float) $row["current_price"];
@@ -92,4 +91,6 @@ foreach ($rows as $row) {
 }
 
 fclose($out);
+$rows->free();
+$stmt->close();
 exit;

@@ -60,7 +60,19 @@ if (isset($_GET["edit"])) {
     }
 }
 
-$list_stmt = $conn->prepare("SELECT id, type, title, publication_date, status FROM ipo_news ORDER BY publication_date DESC, id DESC");
+$count_stmt = $conn->prepare("SELECT COUNT(*) AS total FROM ipo_news");
+$count_stmt->execute();
+$total_entries = (int) $count_stmt->get_result()->fetch_assoc()["total"];
+$count_stmt->close();
+
+$per_page = 25;
+$total_pages = max(1, (int) ceil($total_entries / $per_page));
+$page = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]) ?: 1;
+$page = min($page, $total_pages);
+$offset = ($page - 1) * $per_page;
+
+$list_stmt = $conn->prepare("SELECT id, type, title, publication_date, status FROM ipo_news ORDER BY publication_date DESC, id DESC LIMIT ? OFFSET ?");
+$list_stmt->bind_param("ii", $per_page, $offset);
 $list_stmt->execute();
 $entries = $list_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $list_stmt->close();
@@ -83,8 +95,20 @@ require_once "../includes/header.php";
         <button type="submit" class="primary-button"><?= $editing_entry ? "Save changes" : "Save entry" ?></button>
     </form>
 </section>
-<section class="dashboard-card open-panel admin-section" aria-labelledby="content-list-heading"><div class="card-header"><h2 id="content-list-heading">All entries</h2><span class="muted-cell"><?= number_format(count($entries)) ?> entries</span></div>
+<section class="dashboard-card open-panel admin-section" aria-labelledby="content-list-heading"><div class="card-header"><h2 id="content-list-heading">All entries</h2><span class="muted-cell"><?= number_format($total_entries) ?> entries · Page <?= $page ?> of <?= $total_pages ?></span></div>
 <?php if (!$entries): ?><div class="empty-state"><h3>No entries yet</h3><p>Add an IPO or news update to publish it for authenticated users.</p></div><?php else: ?><div class="holdings-table-wrap"><table class="holdings-table"><thead><tr><th scope="col">Type</th><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody>
 <?php foreach ($entries as $entry): ?><tr><td><span class="status-badge"><?= htmlspecialchars(strtoupper($entry["type"]), ENT_QUOTES, "UTF-8") ?></span></td><th scope="row"><?= htmlspecialchars($entry["title"], ENT_QUOTES, "UTF-8") ?></th><td><?= htmlspecialchars($entry["publication_date"], ENT_QUOTES, "UTF-8") ?></td><td><span class="status <?= $entry["status"] === "published" ? "" : "status-unpublished" ?>"><?= htmlspecialchars(ucfirst($entry["status"]), ENT_QUOTES, "UTF-8") ?></span></td><td><a class="action-link" href="news.php?edit=<?= (int) $entry["id"] ?>">Edit</a><form method="post" class="inline-form"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, "UTF-8") ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="entry_id" value="<?= (int) $entry["id"] ?>"><button type="submit" class="action-link-danger">Delete</button></form></td></tr><?php endforeach; ?>
-</tbody></table></div><?php endif; ?></section>
+</tbody></table></div><?php endif; ?>
+    <?php if ($total_pages > 1): ?>
+        <nav class="pagination" aria-label="Entries pages">
+            <?php if ($page > 1): ?>
+                <a class="action-link" href="news.php?page=<?= $page - 1 ?>">Previous</a>
+            <?php endif; ?>
+            <span class="muted-cell">Page <?= $page ?> of <?= $total_pages ?></span>
+            <?php if ($page < $total_pages): ?>
+                <a class="action-link" href="news.php?page=<?= $page + 1 ?>">Next</a>
+            <?php endif; ?>
+        </nav>
+    <?php endif; ?>
+</section>
 <?php require_once "../includes/footer.php"; ?>

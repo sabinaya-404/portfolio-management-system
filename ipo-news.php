@@ -7,17 +7,36 @@ if (!in_array($type, ["ipo", "news"], true)) {
     $type = "";
 }
 
-$query = "SELECT id, type, title, content, publication_date, source_url
-          FROM ipo_news WHERE status = 'published'";
+$where = "status = 'published'";
 $params = [];
+$types = "";
 if ($type !== "") {
-    $query .= " AND type = ?";
+    $where .= " AND type = ?";
     $params[] = $type;
+    $types .= "s";
 }
-$query .= " ORDER BY publication_date DESC, id DESC";
+
+$count_stmt = $conn->prepare("SELECT COUNT(*) AS total FROM ipo_news WHERE " . $where);
+if ($types !== "") {
+    $count_stmt->bind_param($types, $params[0]);
+}
+$count_stmt->execute();
+$total_entries = (int) $count_stmt->get_result()->fetch_assoc()["total"];
+$count_stmt->close();
+
+$per_page = 10;
+$total_pages = max(1, (int) ceil($total_entries / $per_page));
+$page = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]) ?: 1;
+$page = min($page, $total_pages);
+$offset = ($page - 1) * $per_page;
+
+$query = "SELECT id, type, title, content, publication_date, source_url
+          FROM ipo_news WHERE " . $where . " ORDER BY publication_date DESC, id DESC LIMIT ? OFFSET ?";
 $stmt = $conn->prepare($query);
-if ($params) {
-    $stmt->bind_param("s", $params[0]);
+if ($types !== "") {
+    $stmt->bind_param($types . "ii", $params[0], $per_page, $offset);
+} else {
+    $stmt->bind_param("ii", $per_page, $offset);
 }
 $stmt->execute();
 $entries = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -46,6 +65,18 @@ require_once "includes/header.php";
             </article>
         <?php endforeach; ?>
         </div>
+    <?php endif; ?>
+
+    <?php if ($total_pages > 1): ?>
+        <nav class="pagination" aria-label="News pages">
+            <?php if ($page > 1): ?>
+                <a class="action-link" href="ipo-news.php?<?= htmlspecialchars(http_build_query(["type" => $type, "page" => $page - 1]), ENT_QUOTES, "UTF-8") ?>">Previous</a>
+            <?php endif; ?>
+            <span class="muted-cell">Page <?= $page ?> of <?= $total_pages ?></span>
+            <?php if ($page < $total_pages): ?>
+                <a class="action-link" href="ipo-news.php?<?= htmlspecialchars(http_build_query(["type" => $type, "page" => $page + 1]), ENT_QUOTES, "UTF-8") ?>">Next</a>
+            <?php endif; ?>
+        </nav>
     <?php endif; ?>
 </section>
 <?php require_once "includes/footer.php"; ?>

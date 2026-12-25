@@ -106,19 +106,38 @@ if ($status !== "") {
     $types .= "s";
 }
 
-$query = "SELECT id, symbol, company_name, sector, current_price, status FROM companies";
-if ($conditions) {
-    $query .= " WHERE " . implode(" AND ", $conditions);
-}
-$query .= " ORDER BY company_name ASC, symbol ASC";
-$list_stmt = $conn->prepare($query);
+$where = $conditions ? " WHERE " . implode(" AND ", $conditions) : "";
+
+$count_stmt = $conn->prepare("SELECT COUNT(*) AS total FROM companies" . $where);
 if ($types !== "") {
     $bind_params = [$types];
     foreach ($params as $key => &$param) {
         $bind_params[] = &$param;
     }
-    call_user_func_array([$list_stmt, "bind_param"], $bind_params);
+    call_user_func_array([$count_stmt, "bind_param"], $bind_params);
 }
+$count_stmt->execute();
+$total_companies = (int) $count_stmt->get_result()->fetch_assoc()["total"];
+$count_stmt->close();
+
+$per_page = 25;
+$total_pages = max(1, (int) ceil($total_companies / $per_page));
+$page = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]) ?: 1;
+$page = min($page, $total_pages);
+$offset = ($page - 1) * $per_page;
+
+$query = "SELECT id, symbol, company_name, sector, current_price, status FROM companies"
+    . $where . " ORDER BY company_name ASC, symbol ASC LIMIT ? OFFSET ?";
+$params[] = $per_page;
+$params[] = $offset;
+$types .= "ii";
+
+$list_stmt = $conn->prepare($query);
+$bind_params = [$types];
+foreach ($params as $key => &$param) {
+    $bind_params[] = &$param;
+}
+call_user_func_array([$list_stmt, "bind_param"], $bind_params);
 $list_stmt->execute();
 $companies = $list_stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $list_stmt->close();
@@ -165,7 +184,7 @@ require_once "../includes/header.php";
 <section class="dashboard-card open-panel admin-section" aria-labelledby="company-list-heading">
     <div class="card-header">
         <h2 id="company-list-heading">Existing companies</h2>
-        <span class="muted-cell"><?= number_format(count($companies)) ?> result<?= count($companies) === 1 ? "" : "s" ?></span>
+        <span class="muted-cell"><?= number_format($total_companies) ?> result<?= $total_companies === 1 ? "" : "s" ?> · Page <?= $page ?> of <?= $total_pages ?></span>
     </div>
     <form method="get" class="filter-bar">
         <label for="company-search">Search</label>
@@ -227,6 +246,18 @@ require_once "../includes/header.php";
                 </tbody>
             </table>
         </div>
+    <?php endif; ?>
+
+    <?php if ($total_pages > 1): ?>
+        <nav class="pagination" aria-label="Companies pages">
+            <?php if ($page > 1): ?>
+                <a class="action-link" href="companies.php?<?= htmlspecialchars(http_build_query(["search" => $search, "status" => $status, "page" => $page - 1]), ENT_QUOTES, "UTF-8") ?>">Previous</a>
+            <?php endif; ?>
+            <span class="muted-cell">Page <?= $page ?> of <?= $total_pages ?></span>
+            <?php if ($page < $total_pages): ?>
+                <a class="action-link" href="companies.php?<?= htmlspecialchars(http_build_query(["search" => $search, "status" => $status, "page" => $page + 1]), ENT_QUOTES, "UTF-8") ?>">Next</a>
+            <?php endif; ?>
+        </nav>
     <?php endif; ?>
 </section>
 

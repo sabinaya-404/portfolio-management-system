@@ -3674,3 +3674,11 @@ textarea:focus-visible {
   scrollbar-color: var(--shell-sidebar-border) transparent;
   scrollbar-width: thin;
 }
+
+.pagination {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
