@@ -124,6 +124,7 @@ function importRssFeed(mysqli $conn, string $feedUrl, int $adminUserId) {
     curl_setopt($ch, CURLOPT_URL, $feedUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_MAXFILESIZE_LARGE, 5 * 1024 * 1024);
     curl_setopt($ch, CURLOPT_USERAGENT, 'Portfolio Management System RSS Importer/1.0');
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
