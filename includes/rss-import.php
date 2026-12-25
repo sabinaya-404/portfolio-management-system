@@ -278,37 +278,3 @@ function getConfiguredRssFeeds() {
         'https://www.ratopati.com/feed'
     ];
 }
-
-/**
- * Get the system user ID for RSS imports
- * Returns the ID of an admin user to use as the creator for imported RSS items
- *
- * @param mysqli $conn Database connection
- * @return int|null Admin user ID or null if none found
- */
-function getRssSystemUserId(mysqli $conn) {
-    static $cachedUserId = null;
-
-    if ($cachedUserId !== null) {
-        return $cachedUserId;
-    }
-
-    $stmt = $conn->prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
-    if ($stmt === false) {
-        error_log("Failed to prepare statement for getRssSystemUserId: " . $conn->error);
-        return null;
-    }
-
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result && $result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-        $cachedUserId = (int)$row['id'];
-        $stmt->close();
-        return $cachedUserId;
-    }
-
-    $stmt->close();
-    return null;
-}
