@@ -15,8 +15,8 @@ $params = [];
 $types = "";
 
 if ($search !== "") {
-    $conditions[] = "(company_name LIKE ? OR symbol LIKE ? OR sector LIKE ?)";
-    $search_term = "%" . $search . "%";
+    $conditions[] = "(company_name LIKE ? ESCAPE '!' OR symbol LIKE ? ESCAPE '!' OR sector LIKE ? ESCAPE '!')";
+    $search_term = like_term($search);
     $params[] = $search_term;
     $params[] = $search_term;
     $params[] = $search_term;

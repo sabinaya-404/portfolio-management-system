@@ -82,8 +82,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $where = "";
 $params = [];
 if ($search !== "") {
-    $where = " WHERE name LIKE ? OR email LIKE ?";
-    $term = "%" . $search . "%";
+    $where = " WHERE name LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!'";
+    $term = like_term($search);
     $params = [$term, $term];
 }
 

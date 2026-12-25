@@ -53,6 +53,14 @@ if (!function_exists("password_fingerprint")) {
     }
 }
 
+if (!function_exists("like_term")) {
+    /** Build a LIKE pattern matching the term literally (escape char: !). */
+    function like_term(string $term): string
+    {
+        return "%" . str_replace(["!", "%", "_"], ["!!", "!%", "!_"], $term) . "%";
+    }
+}
+
 if (!function_exists("csv_safe_cell")) {
     function csv_safe_cell(mixed $value): string
     {
